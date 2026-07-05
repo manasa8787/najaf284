@@ -1,0 +1,1165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تطبيق موكب عشاق الحسين - النسخة الشاملة الذكية</title>
+    
+    <!-- تهيئة PWA للتثبيت كإضافة للشاشة الرئيسية -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#0c1017">
+    
+    <style>
+        :root {
+            --bg-app: #0c1017;
+            --bg-card: #151c28;
+            --bg-input: #1c2635;
+            --text-light: #ffffff;
+            --text-dark: #11151c;
+            
+            --color-kitchen: #ff9f43;
+            --color-store: #10ac84;
+            --color-fridge: #0abde3;
+            --color-meals: #ee5253;
+            --color-purchases: #eccc68;
+            --color-needs: #2ed573;
+            --color-admin: #5f27cd;
+            --color-members: #ff4757;
+            --color-chat: #9b59b6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-app);
+            color: var(--text-light);
+            padding: 20px 16px;
+        }
+
+        /* ==================== شريط التبليغات (السلايدر) ==================== */
+        .announcement-bar {
+            background: #222d3f;
+            border: 1px solid #ff4757;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            overflow: hidden;
+        }
+        .announcement-title {
+            background: #ff4757;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 900;
+            white-space: nowrap;
+        }
+        .announcement-slider {
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+            white-space: nowrap;
+        }
+        .announcement-text {
+            display: inline-block;
+            padding-right: 100%;
+            animation: marquee 20s linear infinite;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+        }
+        @keyframes marquee {
+            0 { transform: translate3d(0, 0, 0); }
+            100 { transform: translate3d(100%, 0, 0); }
+        }
+        .admin-announce-btn {
+            background: #ff4757;
+            border: none;
+            color: #fff;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* ==================== التنبيهات المسبقة الذكية والمؤشرات تلقائياً ==================== */
+        .alert-box {
+            background: rgba(238, 82, 83, 0.15);
+            border: 1px solid var(--color-meals);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 20px;
+            display: none;
+        }
+        .alert-box h3 { font-size: 15px; color: #ff6b6b; font-weight: 900; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
+        .alert-box p { font-size: 13px; color: #dcdde1; line-height: 1.5; }
+
+        /* ==================== لوحة الإحصائيات الذكية للإدارة ==================== */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .stat-card {
+            background: var(--bg-card);
+            border: 1px solid #222d3f;
+            border-radius: 12px;
+            padding: 12px 8px;
+            text-align: center;
+        }
+        .stat-card .num { font-size: 18px; font-weight: 900; color: #ff9f43; margin-bottom: 4px; }
+        .stat-card .lbl { font-size: 11px; color: #a5b1c2; }
+
+        /* شريط البحث السريع */
+        .search-box {
+            background: var(--bg-input);
+            border: 1px solid #222d3f;
+            padding: 10px 14px;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+            outline: none;
+            width: 100%;
+            text-align: right;
+            margin-bottom: 12px;
+        }
+
+        /* ==================== لوحة تسجيل الدخول ==================== */
+        .login-container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: var(--bg-card);
+            border-radius: 24px;
+            padding: 30px 20px;
+            border: 1px solid #222d3f;
+            text-align: center;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+        }
+        .login-logo { font-size: 50px; margin-bottom: 10px; }
+        .login-container h2 { font-size: 22px; font-weight: 900; margin-bottom: 5px; }
+        .login-container p { font-size: 13px; color: #8592a6; margin-bottom: 25px; }
+
+        .tab-container { display: flex; background: var(--bg-app); padding: 5px; border-radius: 12px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; background: transparent; border: none; color: #8592a6; padding: 10px; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        .tab-btn.active { background: #222d3f; color: #fff; }
+
+        .login-form { display: none; flex-direction: column; gap: 14px; text-align: right; }
+        .login-form.active { display: flex; }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; text-align: right; margin-bottom: 12px; position: relative; }
+        .form-group label { font-size: 14px; font-weight: 600; color: #a5b1c2; }
+        .form-group input, .form-group select, .form-group textarea { background: var(--bg-input); border: 1px solid #222d3f; padding: 12px; border-radius: 10px; color: #fff; font-size: 14px; outline: none; width: 100%; text-align: right; }
+        
+        .voice-btn { position: absolute; left: 10px; bottom: 10px; background: transparent; border: none; font-size: 18px; cursor: pointer; color: #a5b1c2; }
+        .voice-btn.recording { color: #ff4757; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .submit-btn { background: linear-gradient(135deg, #5f27cd, #7341e4); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+
+        /* ==================== واجهة التطبيق الرئيسية ==================== */
+        #app-content { display: none; }
+        .app-header { text-align: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #1e2736; position: relative; }
+        .app-header h1 { font-size: 24px; font-weight: 900; line-height: 1.4; }
+        .app-header p { font-size: 13px; color: #8592a6; margin-top: 4px; }
+        .logout-link { position: absolute; top: 0; left: 0; color: #ff4757; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; }
+
+        .dashboard-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-bottom: 20px; }
+        .full-width { grid-column: span 2; }
+
+        .menu-rect { border: none; border-radius: 18px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; cursor: pointer; box-shadow: 0 8px 20px rgba(0,0,0,0.2); color: var(--text-dark); text-align: center; transition: transform 0.1s ease; }
+        .menu-rect:active { transform: scale(0.95); }
+        .menu-rect .icon { font-size: 32px; }
+        .menu-rect .title { font-size: 16px; font-weight: 800; }
+
+        .rect-kitchen { background: linear-gradient(135deg, #ff9f43, #ffb167); }
+        .rect-store { background: linear-gradient(135deg, #10ac84, #1dd1a1); color: var(--text-light); }
+        .rect-fridge { background: linear-gradient(135deg, #0abde3, #4ea8de); }
+        .rect-meals { background: linear-gradient(135deg, #ee5253, #ff6b6b); color: var(--text-light); }
+        .rect-purchases { background: linear-gradient(135deg, #eccc68, #ff7f50); }
+        .rect-needs { background: linear-gradient(135deg, #2ed573, #1e3799); color: var(--text-light); }
+        .rect-admin { background: linear-gradient(135deg, #5f27cd, #7341e4); color: var(--text-light); }
+        .rect-members { background: linear-gradient(135deg, #ff4757, #ff6b81); color: var(--text-light); }
+        .rect-chat { background: linear-gradient(135deg, #9b59b6, #8e44ad); color: var(--text-light); }
+
+        /* ==================== واجهة الخدام العامين المبسطة ==================== */
+        #general-member-view { display: none; background: var(--bg-card); border-radius: 20px; padding: 20px; border: 1px solid #222d3f; margin-top: 10px; }
+        .hijri-date-box { background: linear-gradient(135deg, #222d3f, #1c2635); border: 1px dashed #ff9f43; border-radius: 14px; padding: 15px; text-align: center; margin-bottom: 20px; }
+        .hijri-date-box h2 { font-size: 18px; color: #ff9f43; font-weight: 900; }
+        .hijri-date-box p { font-size: 13px; color: #a5b1c2; margin-top: 5px; }
+
+        /* الصفحات الفرعية */
+        .sub-page { display: none; background: var(--bg-card); border-radius: 20px; padding: 20px; border: 1px solid #222d3f; }
+        .back-btn { background: #222d3f; color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 5px; }
+        .page-title { font-size: 20px; font-weight: 800; margin-bottom: 15px; }
+
+        .add-main-btn { width: 100%; background: #2ed573; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+        .excel-btn { width: 100%; background: #1f7244; color: #fff; border: none; padding: 10px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 10px; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .whatsapp-share-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; }
+
+        /* القوائم والكروت */
+        .items-list { display: flex; flex-direction: column; gap: 12px; }
+        .data-box { background: var(--bg-input); border-radius: 12px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.03); text-align: right; }
+        .data-box h4 { font-size: 16px; margin-bottom: 6px; }
+        .data-box p { font-size: 13px; color: #a5b1c2; }
+        .field-row { margin-bottom: 4px; font-size: 13px; }
+        .field-lbl { color: #ff9f43; font-weight: bold; }
+
+        .meal-sub-box { background: rgba(0, 0, 0, 0.25); border-radius: 10px; padding: 10px; margin-top: 8px; border-right: 3px solid #ff9f43; }
+        .meal-sub-box.lunch { border-right-color: #ee5253; }
+        .meal-sub-box.dinner { border-right-color: #5f27cd; }
+
+        .attendance-log { background: rgba(0, 0, 0, 0.2); padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+        .log-in { color: #2ed573; font-weight: bold; }
+        .log-out { color: #ff4757; font-weight: bold; }
+        .attendance-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+        .btn-attendance { flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: #fff; }
+        .btn-checkin { background: #10ac84; }
+        .btn-checkout { background: #ee5253; }
+
+        .crud-actions { display: flex; gap: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.08); padding-top: 10px; margin-top: 10px; }
+        .action-btn { flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+        .btn-edit { background: #ffa502; color: #fff; }
+        .btn-delete { background: #ff4757; color: #fff; }
+
+        /* ==================== نظام غرف الدردشة والملاحظات السرية ==================== */
+        .chat-box { height: 300px; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; border: 1px solid #222d3f; }
+        .chat-msg { max-width: 85%; padding: 10px; border-radius: 12px; font-size: 13px; line-height: 1.4; }
+        .msg-other { background: #222d3f; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .msg-me { background: var(--color-chat); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .msg-user { font-weight: 800; font-size: 11px; margin-bottom: 3px; display: block; color: #ff9f43; }
+        .chat-form { display: flex; gap: 8px; position: relative; }
+        
+        .secret-admin-box { background: rgba(244, 63, 94, 0.1); border: 1px dashed #f43f5e; border-radius: 12px; padding: 15px; margin-top: 20px; }
+
+        /* النوافذ المنبثقة */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.8); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 9999; padding: 20px; }
+        .modal-card { background: #151c28; width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; border-radius: 20px; border: 2px solid #222d3f; padding: 20px; }
+        .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; border-bottom: 1px solid #222d3f; padding-bottom: 10px; text-align: center; }
+        .modal-section-title { font-size: 13px; font-weight: 800; color: #ff9f43; margin-top: 15px; margin-bottom: 5px; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+        .modal-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn-save { background: #2ed573; color: #fff; }
+        .btn-cancel { background: #222d3f; color: #fff; }
+        .empty-msg { text-align: center; color: #8592a6; font-size: 14px; padding: 20px 0; }
+    </style>
+</head>
+<body>
+
+    <!-- شريط التبليغات العام السلايدر -->
+    <div id="announcement-section" class="announcement-bar" style="display: none;">
+        <span class="announcement-title">📢 تبليغ عاجل:</span>
+        <div class="announcement-slider">
+            <span id="announcement-text" class="announcement-text">يرجى تسجيل الحضور والالتزام بالمهام الموكلة إليكم في الموكب...</span>
+        </div>
+        <button id="add-announce-btn" class="admin-announce-btn" style="display: none;" onclick="showAnnounceModal()">نشر تبليغ ➕</button>
+    </div>
+
+    <!-- لوحة التنبيه المسبق الذكية بالوجبات والنواقص الآلية -->
+    <div id="smart-alert-box" class="alert-box">
+        <h3 id="alert-title">🔔 تنبيه الموكب الذكي:</h3>
+        <p id="alert-msg">جاري تحميل التنبيهات والمؤشرات التلقائية...</p>
+    </div>
+
+    <!-- لوحة الإحصائيات الذكية للمدير العام -->
+    <div id="admin-stats-panel" class="stats-grid" style="display: none;">
+        <div class="stat-card"><div class="num" id="stat-active-members">0</div><div class="lbl">خدّام حاضرين اليوم</div></div>
+        <div class="stat-card"><div class="num" id="stat-total-purchases">0 د.ع</div><div class="lbl">إجمالي المشتريات</div></div>
+        <div class="stat-card"><div class="num" id="stat-total-needs">0</div><div class="lbl">النواقص الحالية</div></div>
+    </div>
+
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-screen" class="login-container">
+        <div class="login-logo">🏴</div>
+        <h2>مَوْكِبُ عُشَّاقِ الحُسَيْنِ</h2>
+        <p>نظام التوزيع الذكي والمؤشرات المتكاملة</p>
+
+        <div class="tab-container">
+            <button id="tab-member" class="tab-btn active" onclick="switchTab('member')">دخول الأعضاء الخدام</button>
+            <button id="tab-admin" class="tab-btn" onclick="switchTab('admin')">بوابة الإدارة للمدير</button>
+        </div>
+
+        <div id="form-member" class="login-form active">
+            <div class="form-group">
+                <label>اكتب اسمك الثلاثي كاملاً للدخول:</label>
+                <input type="text" id="member-name" placeholder="مثال: احمد حسين علي">
+            </div>
+            <button class="submit-btn" onclick="loginAsMember()">تسجيل الدخول بالنظام 🔓</button>
+        </div>
+
+        <div id="form-admin" class="login-form">
+            <div class="form-group">
+                <label>البريد الإلكتروني للمدير الفني:</label>
+                <input type="email" id="admin-email" placeholder="أدخل البريد الخاص بالإدارة">
+            </div>
+            <div class="form-group">
+                <label>كلمة المرور الفنية:</label>
+                <input type="password" id="admin-pass" placeholder="••••••••">
+            </div>
+            <button class="submit-btn" onclick="loginAsAdmin()">تأكيد دخول المدير الفني 🔑</button>
+        </div>
+    </div>
+
+    <!-- محتوى التطبيق الرئيسي -->
+    <div id="app-content">
+        <div class="app-header">
+            <span class="logout-link" onclick="logout()">🚪 خروج</span>
+            <h1 id="welcome-title">مَوْكِبُ عُشَّاقِ الحُسَيْنِ</h1>
+            <p id="user-role-badge" style="color: #ff9f43; font-weight: bold; margin-top: 5px;"></p>
+        </div>
+
+        <!-- لوحة التحكم الكاملة للمسؤولين والإدارة -->
+        <div id="main-dashboard">
+            <div class="dashboard-grid" id="grid-container">
+                <button id="btn-sec-kitchen" class="menu-rect rect-kitchen" onclick="openPage('page-kitchen')">
+                    <span class="icon">🍳</span>
+                    <span class="title">المطبخ</span>
+                </button>
+
+                <button id="btn-sec-store" class="menu-rect rect-store" onclick="openPage('page-store')">
+                    <span class="icon">📦</span>
+                    <span class="title">المخزن الجاف</span>
+                </button>
+
+                <button id="btn-sec-fridge" class="menu-rect rect-fridge" onclick="openPage('page-fridge')">
+                    <span class="icon">❄️</span>
+                    <span class="title">البراد</span>
+                </button>
+
+                <button id="btn-sec-meals" class="menu-rect rect-meals" onclick="openPage('page-meals')">
+                    <span class="icon">📅</span>
+                    <span class="title">الوجبات وجداول العمل</span>
+                </button>
+
+                <button id="btn-sec-purchases" class="menu-rect rect-purchases" onclick="openPage('page-purchases')">
+                    <span class="icon">🛍️</span>
+                    <span class="title">المشتريات</span>
+                </button>
+
+                <button id="btn-sec-needs" class="menu-rect rect-needs" onclick="openPage('page-needs')">
+                    <span class="icon">📝</span>
+                    <span class="title">الاحتياجات والنواقص</span>
+                </button>
+
+                <button id="btn-sec-chat" class="menu-rect rect-chat" onclick="openPage('page-chat')">
+                    <span class="icon">💬</span>
+                    <span class="title">دردشة الخدام</span>
+                </button>
+
+                <button id="btn-sec-admin" class="menu-rect rect-admin" onclick="openPage('page-admin')">
+                    <span class="icon">👥👔</span>
+                    <span class="title">أفراد الإدارة (كل الحقول)</span>
+                </button>
+
+                <button id="btn-sec-members" class="menu-rect rect-members full-width" onclick="openPage('page-members')">
+                    <span class="icon">➕👥</span>
+                    <span class="title">إدارة الأعضاء والاختصاصات</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- واجهة الخدام العامين (تظهر لمن ليس لديه اختصاص إداري) -->
+        <div id="general-member-view">
+            <div class="hijri-date-box">
+                <h2 id="hijri-date-display">جاري حساب التاريخ الهجري...</h2>
+                <p id="gregorian-date-display"></p>
+            </div>
+            
+            <button class="add-main-btn" style="background: var(--color-chat); margin-bottom: 15px;" onclick="openPage('page-chat')">💬 الدخول لدردشة الخدام</button>
+            
+            <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #ff9f43; border-right: 3px solid #ff9f43; padding-right: 8px;">📋 جدول وجبات الطعام الحالي والمسؤولين:</div>
+            <div id="general-kitchen-list" class="items-list"></div>
+            
+            <!-- نموذج إرسال ملاحظة سرية للمدير فقط مع ميزة الصوت -->
+            <div class="data-box" style="margin-top:20px; border: 1px dashed var(--color-meals);">
+                <h4 style="color: #ee5253; margin-bottom: 8px;">🔒 إرسال ملاحظة خاصة إلى المدير فقط</h4>
+                <div class="form-group">
+                    <textarea id="general-secret-note" rows="2" placeholder="اضغط المايك أو اكتب هنا..."></textarea>
+                    <button class="voice-btn" onclick="startVoiceRecognition('general-secret-note')">🎙️</button>
+                </div>
+                <button class="add-main-btn" style="background: #ee5253; padding:8px;" onclick="sendSecretNote()">إرسال التقرير السري 🛡️</button>
+            </div>
+        </div>
+
+        <!-- الصفحات الفرعية التابعة للمسؤولين -->
+        <div id="page-kitchen" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-kitchen)">🍳 قسم وجبات المطبخ والخدام</div>
+            <button class="add-main-btn" onclick="showKitchenModal()">➕ إضافة وجبات يوم جديد</button>
+            <div id="list-kitchen" class="items-list"></div>
+        </div>
+
+        <div id="page-store" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-store)">📦 المخزن الجاف</div>
+            <input type="search" class="search-box" placeholder="🔍 بحث سريع في المخزن..." oninput="filterList('store', this.value)">
+            <button class="add-main-btn" onclick="showAddModal('store', 'اسم المادة المخزنية', 'الكمية المتوفرة والملاحظات')">➕ إضافة مادة للمخزن</button>
+            <div id="list-store" class="items-list"></div>
+        </div>
+
+        <div id="page-fridge" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-fridge)">❄️ قسم البراد</div>
+            <input type="search" class="search-box" placeholder="🔍 بحث سريع في البراد..." oninput="filterList('fridge', this.value)">
+            <button class="add-main-btn" onclick="showAddModal('fridge', 'اسم المادة المبردة', 'الوزن أو درجة الحرارة')">➕ إضافة مادة للبراد</button>
+            <div id="list-fridge" class="items-list"></div>
+        </div>
+
+        <div id="page-meals" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-meals)">📅 جدول إعداد الوجبات المسبق للخدام</div>
+            <button class="add-main-btn" onclick="showAddModal('meals', 'اليوم والتاريخ (مثال: 2026-07-06)', 'تفاصيل الوجبة والعدد والمسؤولين')">➕ إعداد جدول وجبة مسبق</button>
+            <div id="list-meals" class="items-list"></div>
+        </div>
+
+        <div id="page-purchases" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-purchases)">🛍️ فواتير وقائمة المشتريات</div>
+            <input type="search" class="search-box" placeholder="🔍 بحث سريع في الفواتير..." oninput="filterList('purchases', this.value)">
+            <button class="excel-btn" onclick="exportToExcel('purchases')">📊 تنزيل تقرير المشتريات المالي كملف Excel</button>
+            <button class="whatsapp-share-btn" onclick="shareToWhatsApp('purchases')">💬 إرسال فواتير المشتريات للواتساب</button>
+            <button class="add-main-btn" style="background: var(--color-purchases); color: var(--text-dark);" onclick="showAddModal('purchases', 'المادة المشتراة (اكتب السعر الرقمي فقط بالحق الثاني)', 'السعر الرقمي والملاحظات الفنية')">➕ تسجيل فاتورة جديدة</button>
+            <div id="list-purchases" class="items-list"></div>
+        </div>
+
+        <div id="page-needs" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-needs)">📝 النواقص والاحتياجات الحالية</div>
+            <input type="search" class="search-box" placeholder="🔍 بحث سريع في الاحتياجات..." oninput="filterList('needs', this.value)">
+            <button class="whatsapp-share-btn" onclick="shareToWhatsApp('needs')">💬 إرسال قائمة النواقص للواتساب</button>
+            <button class="add-main-btn" style="background: var(--color-needs);" onclick="showAddModal('needs', 'المادة المطلوبة', 'الكمية ودرجة الاستعجال')">➕ إضافة طلب احتياج</button>
+            <div id="list-needs" class="items-list"></div>
+        </div>
+
+        <div id="page-chat" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-chat)">💬 غرفة دردشة خدام الموكب التفاعلية</div>
+            <div class="chat-box" id="chat-messages-container"></div>
+            <div class="chat-form">
+                <input type="text" id="chat-input-field" placeholder="اكتب رسالة أو استخدم المايك...">
+                <button class="voice-btn" style="left: 85px; bottom: 12px;" onclick="startVoiceRecognition('chat-input-field')">🎙️</button>
+                <button class="add-main-btn" style="width:70px; margin:0; background: var(--color-chat);" onclick="sendChatMessage()">إرسال</button>
+            </div>
+        </div>
+
+        <div id="page-admin" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-admin)">👔 أفراد الإدارة (كافة البيانات والحقول)</div>
+            <button id="add-admin-member-btn" class="add-main-btn" style="background: var(--color-admin);" onclick="showAdminMemberModal()">➕ إضافة فرد إدارة جديد</button>
+            <div id="list-admin" class="items-list"></div>
+
+            <!-- لوحة ملاحظات الخدام السرية الواردة (تظهر للمدير فقط) -->
+            <div id="secret-notes-section" class="secret-admin-box" style="display:none;">
+                <h3 style="color:#f43f5e; font-size:16px; margin-bottom:10px;">🔒 صندوق تقارير وملاحظات الخدام السرية الواردة:</h3>
+                <div id="secret-notes-list" class="items-list"></div>
+            </div>
+        </div>
+
+        <div id="page-members" class="sub-page">
+            <button class="back-btn" onclick="goBack()">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-members)">👥 إدارة الأعضاء والاختصاصات</div>
+            <input type="search" class="search-box" placeholder="🔍 بحث عن اسم خادم..." oninput="filterList('members', this.value)">
+            <button class="excel-btn" style="background: #2b579a;" onclick="exportToExcel('members')">📊 تنزيل قائمة حضور وغياب الخدام Excel</button>
+            <button class="add-main-btn" style="background: var(--color-members);" onclick="showAddModal('members', 'الاسم الثلاثي الصريح للخادم', 'رقم الهاتف')">➕ إضافة عضو خادم جديد للموكب</button>
+            <div id="list-members" class="items-list"></div>
+        </div>
+    </div>
+
+    <!-- نافذة الإضافة والتعديل القياسية للأعضاء والمواد -->
+    <div id="addModal" class="modal-overlay">
+        <div class="modal-card">
+            <div id="modal-title" class="modal-title">إضافة عنصر جديد</div>
+            <input type="hidden" id="edit-id">
+            <div class="form-group">
+                <label id="lbl-field1">الحقل الأول</label> <input type="text" id="input-field1">
+            </div>
+            <div class="form-group">
+                <label id="lbl-field2">الحقل الثاني</label> <input type="text" id="input-field2">
+            </div>
+            <div class="form-group" id="member-specialty-group" style="display: none;">
+                <label style="color: #ff4757; font-weight: bold;">تحديد اختصاص وصلاحية العضو:</label>
+                <select id="input-member-role">
+                    <option value="general">🌍 خادم عام (يظهر له الجدول واليوم الهجري فقط)</option>
+                    <option value="kitchen">🍳 خادم للمطبخ والوجبات والبراد</option>
+                    <option value="store">📦 خادم للمشتريات والمخزن والاحتياجات</option>
+                    <option value="admin">👔 مدير عام (له صلاحية التحكم بكل النظام)</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-save" onclick="saveNewItem()">حفظ البيانات ✔️</button>
+                <button class="modal-btn btn-cancel" onclick="closeModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة فرد إدارة بكل الحقول التفصيلية -->
+    <div id="adminMemberModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title">👔 إضافة/تعديل فرد إدارة كلي الحقول</div>
+            <input type="hidden" id="adm-edit-id">
+            <div class="form-group"><label>الاسم الثلاثي الكامل:</label><input type="text" id="adm-name"></div>
+            <div class="form-group"><label>المسؤولية المكلف بها:</label><input type="text" id="adm-task"></div>
+            <div class="form-group"><label>رقم الهاتف الصريح:</label><input type="text" id="adm-phone"></div>
+            <div class="form-group"><label>العنوان والسكن الحالي:</label><input type="text" id="adm-address"></div>
+            <div class="form-group"><label>تاريخ التكليف أو التولد:</label><input type="text" id="adm-date"></div>
+            <div class="form-group"><label>ملاحظات إدارية عامة:</label><input type="text" id="adm-notes"></div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-save" onclick="saveAdminMemberData()">حفظ فرد الإدارة ✔️</button>
+                <button class="modal-btn btn-cancel" onclick="closeAdminMemberModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة المطبخ الأساسية -->
+    <div id="kitchenModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title">🍳 إضافة جدول وجبات المطبخ</div>
+            <input type="hidden" id="k-edit-id">
+            <div class="form-group"><label>التاريخ واليوم الحالي:</label> <input type="text" id="k-date" placeholder="اليوم والتاريخ..."></div>
+            <div class="form-group"><label>العدد الإجمالي المقترح للزائرين:</label> <input type="text" id="k-total-count" placeholder="مثال: 3000 زائر"></div>
+            <div class="modal-section-title">🍳 وجبة الفطور</div>
+            <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-b-type"></div>
+            <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-b-time"></div>
+            <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-b-staff"></div>
+            <div class="modal-section-title" style="color: #ee5253;">🍛 وجبة الغداء</div>
+            <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-l-type"></div>
+            <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-l-time"></div>
+            <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-l-staff"></div>
+            <div class="modal-section-title" style="color: #5f27cd;">🥙 وجبة العشاء</div>
+            <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-d-type"></div>
+            <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-d-time"></div>
+            <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-d-staff"></div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-save" onclick="saveKitchenData()">حفظ الوجبات ✔️</button>
+                <button class="modal-btn btn-cancel" onclick="closeKitchenModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة نشر تبليغ جديد للمدير -->
+    <div id="announceModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title">📢 نشر تبليغ رسمي جديد للموكب</div>
+            <div class="form-group">
+                <label>اكتب نص التبليغ الذي سيظهر متحركاً في أعلى الشاشة لكل الخدام:</label>
+                <input type="text" id="input-announce-text" placeholder="اكتب التبليغ هنا...">
+            </div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-save" onclick="saveAnnouncement()">نشر وتعميم السلايدر 📢</button>
+                <button class="modal-btn btn-cancel" onclick="closeAnnounceModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentTargetSection = '';
+        let currentUserRole = 'general'; 
+        let currentLoggedInUserName = '';
+
+        const sectionLabels = {
+            store: { l1: 'اسم المادة المخزنية', l2: 'الكمية المتوفرة والملاحظات' },
+            fridge: { l1: 'اسم المادة المبردة', l2: 'الوزن أو درجة الحرارة' },
+            meals: { l1: 'اليوم والتاريخ (مثال: 2026-07-06)', l2: 'تفاصيل الوجبة والعدد والمسؤولين' },
+            purchases: { l1: 'المادة المشتراة', l2: 'السعر والملاحظات الماليّة' },
+            needs: { l1: 'المادة المطلوبة', l2: 'الكمية ودرجة الاستعجال' },
+            members: { l1: 'الاسم الثلاثي الصريح للخادم', l2: 'رقم الهاتف' }
+        };
+
+        let db = JSON.parse(localStorage.getItem('mowkeb_db_v6')) || {
+            kitchen: [], store: [], fridge: [], meals: [], purchases: [], needs: [], admin: [], members: [], chat: [], secretNotes: [],
+            announcement: "يرجى تسجيل الحضور والالتزام بالمهام الموكلة إليكم في الموكب..."
+        };
+
+        function saveDB() { 
+            localStorage.setItem('mowkeb_db_v6', JSON.stringify(db)); 
+            calculateStats();
+        }
+
+        window.onload = function() {
+            renderAllLists();
+            loadAnnouncement();
+            updateHijriDate();
+            calculateStats();
+        };
+
+        function startVoiceRecognition(targetInputId) {
+            window.SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!window.SpeechRecognition) {
+                alert("المتصفح أو الهاتف لا يدعم ميزة الإدخال الصوتي حالياً.");
+                return;
+            }
+            const recognition = new SpeechRecognition();
+            recognition.lang = 'ar-IQ'; 
+            recognition.interimResults = false;
+            
+            const btn = event.target;
+            btn.classList.add('recording');
+            
+            recognition.start();
+            
+            recognition.onresult = function(e) {
+                const resultText = e.results[0][0].transcript;
+                document.getElementById(targetInputId).value += resultText;
+                btn.classList.remove('recording');
+            };
+            
+            recognition.onerror = function() { btn.classList.remove('recording'); };
+            recognition.onend = function() { btn.classList.remove('recording'); };
+        }
+
+        function calculateStats() {
+            if (currentUserRole !== 'admin') return;
+            
+            let activeCount = db.members.filter(m => m.checkIn && m.checkIn !== '').length;
+            document.getElementById('stat-active-members').innerText = activeCount;
+            
+            let totalMoney = 0;
+            db.purchases.forEach(p => {
+                let num = parseFloat(p.v2.replace(/[^0-9.]/g, ''));
+                if (!isNaN(num)) totalMoney += num;
+            });
+            document.getElementById('stat-total-purchases').innerText = totalMoney.toLocaleString('ar-IQ') + " د.ع";
+            
+            document.getElementById('stat-total-needs').innerText = db.needs.length;
+        }
+
+        function filterList(section, query) {
+            query = query.toLowerCase().trim();
+            const container = document.getElementById(`list-${section}`);
+            const boxes = container.getElementsByClassName('data-box');
+            
+            for (let i = 0; i < boxes.length; i++) {
+                let text = boxes[i].innerText.toLowerCase();
+                if (text.includes(query)) {
+                    boxes[i].style.display = 'block';
+                } else {
+                    boxes[i].style.display = 'none';
+                }
+            }
+        }
+
+        function exportToExcel(section) {
+            let csvContent = "\uFEFF"; 
+            if (section === 'purchases') {
+                csvContent += "المادة المشتراة,السعر والملاحظات\n";
+                db.purchases.forEach(item => { csvContent += `"${item.v1}","${item.v2}"\n`; });
+            } else if (section === 'members') {
+                csvContent += "اسم الخادم الثلاثي,رقم الهاتف,وقت الحضور,وقت الانصراف,الصلاحية\n";
+                db.members.forEach(item => { csvContent += `"${item.v1}","${item.v2}","${item.checkIn || 'لم يسجل'}","${item.checkOut || 'لم يسجل'}","${item.role || 'general'}"\n`; });
+            }
+            
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const link = document.createElement("a");
+            link.href = URL.createObjectURL(blob);
+            link.setAttribute("download", `تقرير_${section}_الموكب_2026.csv`);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        function updateHijriDate() {
+            const today = new Date();
+            const options = { calendar: 'islamic-umalqura', day: 'numeric', month: 'long', year: 'numeric' };
+            const hijriFormatter = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', options);
+            document.getElementById('hijri-date-display').innerText = "اليوم: " + hijriFormatter.format(today);
+            document.getElementById('gregorian-date-display').innerText = "الموافق ميلادياً: " + today.toLocaleDateString('ar-IQ', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        }
+
+        function loadAnnouncement() {
+            document.getElementById('announcement-text').innerText = db.announcement || "لا توجد تبليغات حالية.";
+        }
+
+        function switchTab(type) {
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.login-form').forEach(form => form.classList.remove('active'));
+            if(type === 'member') {
+                document.getElementById('tab-member').classList.add('active');
+                document.getElementById('form-member').classList.add('active');
+            } else {
+                document.getElementById('tab-admin').classList.add('active');
+                document.getElementById('form-admin').classList.add('active');
+            }
+        }
+
+        function loginAsMember() {
+            const nameInput = document.getElementById('member-name').value.trim();
+            if(nameInput.length < 3) { alert('يرجى إدخال اسمك الثلاثي بشكل صحيح!'); return; }
+
+            currentLoggedInUserName = nameInput;
+            
+            // التحقق الذكي من اسم العضو وصلاحيته المحددة من الإدارة
+            const foundMember = db.members.find(m => m.v1.trim() === nameInput);
+            currentUserRole = (foundMember && foundMember.role) ? foundMember.role : 'general';
+
+            applyPermissions();
+            document.getElementById('login-screen').style.display = 'none';
+            document.getElementById('app-content').style.display = 'block';
+            document.getElementById('announcement-section').style.display = 'flex';
+            
+            if (currentUserRole === 'admin') {
+                document.getElementById('welcome-title').innerText = `لوحة الإدارة العامة للموكب (المدير: ${nameInput})`;
+            } else {
+                document.getElementById('welcome-title').innerText = `أهلاً بك، الخادم ${nameInput}`;
+            }
+            
+            checkPreorderedMealsAlert(nameInput, currentUserRole);
+        }
+
+        function loginAsAdmin() {
+            const email = document.getElementById('admin-email').value.trim();
+            const pass = document.getElementById('admin-pass').value.trim();
+            
+            if(email === 'Najaf284@gmail.com' && pass === 'Najaf284') {
+                currentUserRole = 'admin';
+                currentLoggedInUserName = 'المدير الفني';
+                applyPermissions();
+                
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('app-content').style.display = 'block';
+                document.getElementById('announcement-section').style.display = 'flex';
+                document.getElementById('welcome-title').innerText = "لوحة الإدارة الفنية والبرمجية للموكب";
+                checkPreorderedMealsAlert('المدير الفني', 'admin');
+            } else {
+                alert('البيانات السرية للمدير الفني غير صحيحة!');
+            }
+        }
+
+        function checkPreorderedMealsAlert(userName, role) {
+            const alertBox = document.getElementById('smart-alert-box');
+            const alertMsg = document.getElementById('alert-msg');
+            
+            const tomorrow = new Date();
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            const tomorrowString = `${tomorrow.getFullYear()}-${String(tomorrow.getMonth() + 1).padStart(2, '0')}-${String(tomorrow.getDate()).padStart(2, '0')}`;
+
+            let matchingMeals = db.meals.filter(m => m.v1.includes(tomorrowString) || m.v2.includes(userName));
+
+            if(role === 'kitchen' || role === 'general' || role === 'admin') {
+                const tomorrowKitchen = db.kitchen.find(k => k.date.includes(tomorrowString));
+                if(tomorrowKitchen) {
+                    matchingMeals.push({
+                        v1: `وجبات غد بالمطبخ (${tomorrowKitchen.date})`,
+                        v2: `الفطور: ${tomorrowKitchen.bType} | الغداء: ${tomorrowKitchen.lType} | العشاء: ${tomorrowKitchen.dType}`
+                    });
+                }
+            }
+
+            let lowStockItems = db.store.filter(s => s.v2.includes('ناقص') || s.v2.includes('قليل') || s.v2.startsWith('0') || s.v2.startsWith('1 '));
+            if(lowStockItems.length > 0) {
+                lowStockItems.forEach(item => {
+                    matchingMeals.push({ v1: `⚠️ مؤشر نواقص المخزن`, v2: `نقص في مادة: [${item.v1}] الملاحظة الحالية: (${item.v2})` });
+                });
+            }
+
+            if(matchingMeals.length > 0) {
+                alertBox.style.display = 'block';
+                let htmlContent = '';
+                matchingMeals.forEach(m => { htmlContent += `• <strong>${m.v1}:</strong> ${m.v2}<br>`; });
+                alertMsg.innerHTML = htmlContent;
+            } else {
+                alertBox.style.display = 'none';
+            }
+        }
+
+        function applyPermissions() {
+            document.querySelectorAll('.menu-rect').forEach(btn => btn.style.display = 'flex');
+            document.getElementById('add-announce-btn').style.display = 'none';
+            document.getElementById('main-dashboard').style.display = 'none';
+            document.getElementById('general-member-view').style.display = 'none';
+            document.getElementById('add-admin-member-btn').style.display = 'none';
+            document.getElementById('secret-notes-section').style.display = 'none';
+            document.getElementById('admin-stats-panel').style.display = 'none';
+
+            if (currentUserRole === 'admin') {
+                document.getElementById('user-role-badge').innerText = "الصلاحية: مدير عام";
+                document.getElementById('add-announce-btn').style.display = 'block';
+                document.getElementById('main-dashboard').style.display = 'block';
+                document.getElementById('add-admin-member-btn').style.display = 'block';
+                document.getElementById('secret-notes-section').style.display = 'block';
+                document.getElementById('admin-stats-panel').style.display = 'grid';
+                calculateStats();
+            } 
+            else if (currentUserRole === 'kitchen') {
+                document.getElementById('user-role-badge').innerText = "الاختصاص: قسم المطبخ والوجبات والبراد";
+                document.getElementById('main-dashboard').style.display = 'block';
+                document.getElementById('btn-sec-store').style.display = 'none';
+                document.getElementById('btn-sec-purchases').style.display = 'none';
+                document.getElementById('btn-sec-needs').style.display = 'none';
+                document.getElementById('btn-sec-admin').style.display = 'none';
+                document.getElementById('btn-sec-members').style.display = 'none';
+            } 
+            else if (currentUserRole === 'store') {
+                document.getElementById('user-role-badge').innerText = "الاختصاص: قسم المخزن والمشتريات والاحتياجات";
+                document.getElementById('main-dashboard').style.display = 'block';
+                document.getElementById('btn-sec-kitchen').style.display = 'none';
+                document.getElementById('btn-sec-fridge').style.display = 'none';
+                document.getElementById('btn-sec-meals').style.display = 'none';
+                document.getElementById('btn-sec-admin').style.display = 'none';
+                document.getElementById('btn-sec-members').style.display = 'none';
+            } 
+            else {
+                document.getElementById('user-role-badge').innerText = "الاختصاص: خادم عام للموكب";
+                document.getElementById('general-member-view').style.display = 'block';
+                renderGeneralKitchenView();
+            }
+        }
+
+        function renderGeneralKitchenView() {
+            const container = document.getElementById('general-kitchen-list');
+            container.innerHTML = '';
+            if(!db.kitchen || db.kitchen.length === 0) {
+                container.innerHTML = '<div class="empty-msg">لم يتم نشر أي جدول طعام اليوم بعد.</div>';
+                return;
+            }
+            db.kitchen.forEach(item => {
+                const box = document.createElement('div');
+                box.className = 'data-box';
+                box.innerHTML = `
+                    <h4>📆 جدول يوم: ${item.date}</h4>
+                    <p style="color: #ff9f43; font-weight: 700; margin-bottom:10px;">العدد التقريبي: ${item.total}</p>
+                    <div class="meal-sub-box"><h5>🥚 الفطور (⏰ ${item.bTime || 'غير محدد'})</h5><p>الأكل: ${item.bType || 'لا يوجد'} | المسؤول: ${item.bStaff || 'غير محدد'}</p></div>
+                    <div class="meal-sub-box lunch"><h5>🍛 الغداء (⏰ ${item.lTime || 'غير محدد'})</h5><p>الأكل: ${item.lType || 'لا يوجد'} | المسؤول: ${item.lStaff || 'غير محدد'}</p></div>
+                    <div class="meal-sub-box dinner"><h5>🥙 العشاء (⏰ ${item.dTime || 'غير محدد'})</h5><p>الأكل: ${item.dType || 'لا يوجد'} | المسؤول: ${item.dStaff || 'غير محدد'}</p></div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function sendSecretNote() {
+            const noteText = document.getElementById('general-secret-note').value.trim();
+            if(!noteText) { alert('الرجاء كتابة الملاحظة قبل الإرسال!'); return; }
+            if(!db.secretNotes) db.secretNotes = [];
+            db.secretNotes.unshift({
+                id: 'n_' + Date.now(),
+                sender: currentLoggedInUserName || 'خادم مجهول',
+                text: noteText,
+                time: new Date().toLocaleTimeString('ar-IQ')
+            });
+            saveDB();
+            document.getElementById('general-secret-note').value = '';
+            alert('تم إرسال ملاحظتك السرية بنجاح إلى الإدارة العامة للموكب 🔒');
+            renderSecretNotesList();
+        }
+
+        function renderSecretNotesList() {
+            const container = document.getElementById('secret-notes-list');
+            if(!container) return;
+            container.innerHTML = '';
+            if(!db.secretNotes || db.secretNotes.length === 0) {
+                container.innerHTML = '<div class="empty-msg">لا توجد رسائل أو تقارير سرية واردة من الخدام.</div>';
+                return;
+            }
+            db.secretNotes.forEach(item => {
+                const box = document.createElement('div');
+                box.className = 'data-box';
+                box.style.borderRight = "3px solid #f43f5e";
+                box.innerHTML = `
+                    <h5 style="color:#f43f5e;">المرسل: ${item.sender} (⏰ ${item.time})</h5>
+                    <p style="margin-top:5px; color:#fff;">${item.text}</p>
+                    <button class="action-btn btn-delete" style="margin-top:8px; padding:3px;" onclick="deleteSecretNote('${item.id}')">🗑️ مسح التقرير</button>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function deleteSecretNote(id) {
+            db.secretNotes = db.secretNotes.filter(n => n.id !== id);
+            saveDB();
+            renderSecretNotesList();
+        }
+
+        function sendChatMessage() {
+            const field = document.getElementById('chat-input-field');
+            const msgText = field.value.trim();
+            if(!msgText) return;
+            if(!db.chat) db.chat = [];
+            db.chat.push({
+                sender: currentLoggedInUserName || 'الإدارة',
+                text: msgText
+            });
+            saveDB();
+            field.value = '';
+            renderChatMessages();
+        }
+
+        function renderChatMessages() {
+            const container = document.getElementById('chat-messages-container');
+            container.innerHTML = '';
+            if(!db.chat || db.chat.length === 0) {
+                container.innerHTML = '<div class="empty-msg">ابدأ المحادثة الآن وتبادلوا الآراء حول خدمة الموكب...</div>';
+                return;
+            }
+            db.chat.forEach(msg => {
+                const div = document.createElement('div');
+                const isMe = (msg.sender === currentLoggedInUserName);
+                div.className = `chat-msg ${isMe ? 'msg-me' : 'msg-other'}`;
+                div.innerHTML = `<span class="msg-user">${msg.sender}</span><div>${msg.text}</div>`;
+                container.appendChild(div);
+            });
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function logout() {
+            document.getElementById('app-content').style.display = 'none';
+            document.getElementById('announcement-section').style.display = 'none';
+            document.getElementById('smart-alert-box').style.display = 'none';
+            document.getElementById('admin-stats-panel').style.display = 'none';
+            document.getElementById('login-screen').style.display = 'block';
+            document.getElementById('member-name').value = '';
+            document.getElementById('admin-email').value = '';
+            document.getElementById('admin-pass').value = '';
+        }
+
+        function openPage(pageId) {
+            document.getElementById('main-dashboard').style.display = 'none';
+            document.getElementById('general-member-view').style.display = 'none';
+            document.querySelectorAll('.sub-page').forEach(page => page.style.display = 'none');
+            document.getElementById(pageId).style.display = 'block';
+            if(pageId === 'page-chat') renderChatMessages();
+        }
+
+        function goBack() {
+            document.querySelectorAll('.sub-page').forEach(page => page.style.display = 'none');
+            applyPermissions();
+        }
+
+        function showAnnounceModal() {
+            document.getElementById('input-announce-text').value = db.announcement || '';
+            document.getElementById('announceModal').style.display = 'flex';
+        }
+        function closeAnnounceModal() { document.getElementById('announceModal').style.display = 'none'; }
+        function saveAnnouncement() {
+            const txt = document.getElementById('input-announce-text').value.trim();
+            if(!txt) return; db.announcement = txt; saveDB(); loadAnnouncement(); closeAnnounceModal();
+        }
+
+        function renderAllLists() {
+            renderKitchenList();
+            renderAdminMembersList();
+            renderSecretNotesList();
+            ['store', 'fridge', 'meals', 'purchases', 'needs', 'members'].forEach(sec => renderStandardList(sec));
+        }
+
+        function renderKitchenList() {
+            const container = document.getElementById('list-kitchen');
+            container.innerHTML = '';
+            if(!db.kitchen || db.kitchen.length === 0) { container.innerHTML = '<div class="empty-msg">السجل فارغ.</div>'; return; }
+            db.kitchen.forEach(item => {
+                const box = document.createElement('div'); box.className = 'data-box';
+                box.innerHTML = `
+                    <h4>جدول يوم ${item.date}</h4><p style="color:#ff9f43;">العدد: ${item.total}</p>
+                    <div class="meal-sub-box"><h5>🥚 الفطور (${item.bTime})</h5><p>أكل: ${item.bType} | خدام: ${item.bStaff}</p></div>
+                    <div class="meal-sub-box lunch"><h5>🍛 الغداء (${item.lTime})</h5><p>أكل: ${item.lType} | خدام: ${item.lStaff}</p></div>
+                    <div class="meal-sub-box dinner"><h5>🥙 العشاء (${item.dTime})</h5><p>أكل: ${item.dType} | خدام: ${item.dStaff}</p></div>
+                    <div class="crud-actions">
+                        <button class="action-btn btn-edit" onclick="editKitchenItem('${item.id}')">✏️ تعديل</button>
+                        <button class="action-btn btn-delete" onclick="deleteItem('kitchen', '${item.id}')">🗑️ حذف</button>
+                    </div>
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function renderAdminMembersList() {
+            const container = document.getElementById('list-admin');
+            if(!container) return; container.innerHTML = '';
+            if(!db.admin || db.admin.length === 0) { container.innerHTML = '<div class="empty-msg">لا يوجد أفراد إدارة مضافين حالياً.</div>'; return; }
+            db.admin.forEach(item => {
+                const box = document.createElement('div'); box.className = 'data-box';
+                box.innerHTML = `
+                    <h4 style="color:var(--color-admin);">👔 ${item.name}</h4>
+                    <div class="field-row"><span class="field-lbl">المسؤولية الإدارية:</span> ${item.task}</div>
+                    <div class="field-row"><span class="field-lbl">الهاتف الصريح:</span> ${item.phone}</div>
+                    <div class="field-row"><span class="field-lbl">العنوان والسكن:</span> ${item.address}</div>
+                    <div class="field-row"><span class="field-lbl">تاريخ التكليف:</span> ${item.date}</div>
+                    <div class="field-row"><span class="field-lbl">ملاحظات الإدارة:</span> ${item.notes}</div>
+                    ${currentUserRole === 'admin' ? `
+                    <div class="crud-actions">
+                        <button class="action-btn btn-edit" onclick="editAdminMemberItem('${item.id}')">✏️ تعديل</button>
+                        <button class="action-btn btn-delete" onclick="deleteItem('admin', '${item.id}')">🗑️ حذف</button>
+                    </div>` : ''}
+                `;
+                container.appendChild(box);
+            });
+        }
+
+        function showAdminMemberModal() {
+            document.getElementById('adm-edit-id').value = '';
+            document.getElementById('adm-name').value = ''; document.getElementById('adm-task').value = '';
+            document.getElementById('adm-phone').value = ''; document.getElementById('adm-address').value = '';
+            document.getElementById('adm-date').value = ''; document.getElementById('adm-notes').value = '';
+            document.getElementById('adminMemberModal').style.display = 'flex';
+        }
+        function closeAdminMemberModal() { document.getElementById('adminMemberModal').style.display = 'none'; }
+        
+        function saveAdminMemberData() {
+            const id = document.getElementById('adm-edit-id').value;
+            const name = document.getElementById('adm-name').value.trim();
+            const task = document.getElementById('adm-task').value.trim();
+            if(!name || !task) { alert('الاسم والمسؤولية حقول مطلوبة!'); return; }
+
+            const dataObj = {
+                id: id || 'adm_' + Date.now(), name, task,
+                phone: document.getElementById('adm-phone').value.trim(), address: document.getElementById('adm-address').value.trim(),
+                date: document.getElementById('adm-date').value.trim(), notes: document.getElementById('adm-notes').value.trim()
+            };
+
+            if(id) {
+                const idx = db.admin.findIndex(x => x.id === id);
+                if(idx !== -1) db.admin[idx] = dataObj;
+            } else {
+                db.admin.unshift(dataObj);
+            }
+            saveDB(); renderAdminMembersList(); closeAdminMemberModal();
+        }
+
+        function editAdminMemberItem(id) {
+            const item = db.admin.find(x => x.id === id); if(!item) return;
+            document.getElementById('adm-edit-id').value = item.id;
+            document.getElementById('adm-name').value = item.name; document.getElementById('adm-task').value = item.task;
+            document.getElementById('adm-phone').value = item.phone; document.getElementById('adm-address').value = item.address;
+            document.getElementById('adm-date').value = item.date; document.getElementById('adm-notes').value = item.notes;
+            document.getElementById('adminMemberModal').style.display = 'flex';
+        }
+
+        function renderStandardList(section) {
+            const container = document.getElementById(`list-${section}`);
+            if(!container) return; container.innerHTML = '';
+            if(!db[section] || db[section].length === 0) { container.innerHTML = '<div class="empty-msg">السجل فارغ.</div>'; return; }
+            db[section].forEach(item => {
+                const box = document.createElement('div'); box.className = 'data-box';
+                if(section === 'members') {
+                    let roleName = item.role === 'kitchen' ? "مطبخ ووجبات" : item.role === 'store' ? "مشتريات ومخزن" : item.role === 'admin' ? "👑 مدير عام" : "خادم عام";
+                    box.innerHTML = `
+                        <h4>${item.v1} <span style="font-size:11px; color:#ff4757; font-weight:bold;">[${roleName}]</span></h4><p>الهاتف: ${item.v2}</p>
+                        <div class="attendance-log" style="margin-top:10px;">
+                            <span class="log-in">🟢 الحضور: <span>${item.checkIn || 'لم يسجل'}</span></span>
+                            <span class="log-out">🔴 الانصراف: <span>${item.checkOut || 'لم يسجل'}</span></span>
+                        </div>
+                        <div class="attendance-actions">
+                            <button class="btn-attendance btn-checkin" onclick="setAttendance('${item.id}', 'in')">🟢 حضور</button>
+                            <button class="btn-attendance btn-checkout" onclick="setAttendance('${item.id}', 'out')">🔴 انصراف</button>
+                        </div>
+                        <div class="crud-actions">
+                            <button class="action-btn btn-edit" onclick="editStandardItem('${section}', '${item.id}')">✏️</button>
+                            <button class="action-btn btn-delete" onclick="deleteItem('${section}', '${item.id}')">🗑️</button>
+                        </div>
+                    `;
+                } else {
+                    box.innerHTML = `
+                        <h4>${item.v1}</h4><p>${item.v2}</p>
+                        <div class="crud-actions">
+                            <button class="action-btn btn-edit" onclick="editStandardItem('${section}', '${item.id}')">✏️</button>
+                            <button class="action-btn btn-delete" onclick="deleteItem('${section}', '${item.id}')">🗑️</button>
+                        </div>
+                    `;
+                }
+                container.appendChild(box);
+            });
+        }
+
+        function showAddModal(section, label1, label2) {
+            currentTargetSection = section; document.getElementById('edit-id').value = '';
+            document.getElementById('modal-title').innerText = `➕ إضافة عنصر جديد`;
+            document.getElementById('lbl-field1').innerText = label1 + ":"; document.getElementById('lbl-field2').innerText = label2 + ":";
+            document.getElementById('input-field1').value = ''; document.getElementById('input-field2').value = '';
+            document.getElementById('member-specialty-group').style.display = section === 'members' ? 'block' : 'none';
+            document.getElementById('addModal').style.display = 'flex';
+        }
+        function closeModal() { document.getElementById('addModal').style.display = 'none'; }
+
+        function saveNewItem() {
+            const id = document.getElementById('edit-id').value;
+            const v1 = document.getElementById('input-field1').value.trim(); const v2 = document.getElementById('input-field2').value.trim();
+            if(!v1 || !v2) return;
+
+            if(id) {
+                const idx = db[currentTargetSection].findIndex(x => x.id === id);
+                if(idx !== -1) { 
+                    db[currentTargetSection][idx].v1 = v1; 
+                    db[currentTargetSection][idx].v2 = v2; 
+                    if(currentTargetSection === 'members') db[currentTargetSection][idx].role = document.getElementById('input-member-role').value; 
+                }
+            } else {
+                const newItem = { id: 's_' + Date.now(), v1, v2 };
+                if(currentTargetSection === 'members') { 
+                    newItem.checkIn = ''; 
+                    newItem.checkOut = ''; 
+                    newItem.role = document.getElementById('input-member-role').value; 
+                }
+                db[currentTargetSection].unshift(newItem);
+            }
+            saveDB(); renderStandardList(currentTargetSection); closeModal();
+            if(currentUserRole === 'general' && currentTargetSection === 'kitchen') renderGeneralKitchenView();
+        }
+
+        function editStandardItem(section, id) {
+            currentTargetSection = section; const item = db[section].find(x => x.id === id); if(!item) return;
+            document.getElementById('edit-id').value = item.id;
+            const labels = sectionLabels[section] || { l1: 'الحقل الأول', l2: 'الحقل الثاني' };
+            document.getElementById('lbl-field1').innerText = labels.l1 + ":"; document.getElementById('lbl-field2').innerText = labels.l2 + ":";
+            document.getElementById('input-field1').value = item.v1; document.getElementById('input-field2').value = item.v2;
+            if(section === 'members') { document.getElementById('member-specialty-group').style.display = 'block'; document.getElementById('input-member-role').value = item.role || 'general'; }
+            document.getElementById('addModal').style.display = 'flex';
+        }
+
+        function deleteItem(section, id) {
+            if(confirm('هل أنت متأكد من الحذف؟')) {
+                db[section] = db[section].filter(x => x.id !== id); saveDB();
+                if(section === 'kitchen') renderKitchenList(); else if(section === 'admin') renderAdminMembersList(); else renderStandardList(section);
+            }
+        }
+
+        function setAttendance(id, type) {
+            const item = db.members.find(x => x.id === id); if(!item) return;
+            const now = new Date(); const timeStr = `${now.getHours() % 12 || 12}:${now.getMinutes().toString().padStart(2, '0')} ${now.getHours() >= 12 ? 'م' : 'ص'}`;
+            if(type === 'in') item.checkIn = timeStr; else item.checkOut = timeStr; saveDB(); renderStandardList('members');
+        }
+
+        function showKitchenModal() {
+            document.getElementById('k-edit-id').value = ''; document.getElementById('k-date').value = ''; document.getElementById('k-total-count').value = '';
+            document.getElementById('kitchenModal').style.display = 'flex';
+        }
+        function closeKitchenModal() { document.getElementById('kitchenModal').style.display = 'none'; }
+        
+        function saveKitchenData() {
+            const id = document.getElementById('k-edit-id').value;
+            const dataObj = {
+                id: id || 'k_' + Date.now(), date: document.getElementById('k-date').value, total: document.getElementById('k-total-count').value,
+                bType: document.getElementById('k-b-type').value, bTime: document.getElementById('k-b-time').value, bStaff: document.getElementById('k-b-staff').value,
+                lType: document.getElementById('k-l-type').value, lTime: document.getElementById('k-l-time').value, lStaff: document.getElementById('k-l-staff').value,
+                dType: document.getElementById('k-d-type').value, dTime: document.getElementById('k-d-time').value, dStaff: document.getElementById('k-d-staff').value
+            };
+            if(id) { const idx = db.kitchen.findIndex(x => x.id === id); if(idx !== -1) db.kitchen[idx] = dataObj; } else { db.kitchen.unshift(dataObj); }
+            saveDB(); renderKitchenList(); closeKitchenModal(); if(currentUserRole === 'general') renderGeneralKitchenView();
+        }
+
+        function editKitchenItem(id) {
+            const item = db.kitchen.find(x => x.id === id); if(!item) return;
+            document.getElementById('k-edit-id').value = item.id; document.getElementById('k-date').value = item.date; document.getElementById('k-total-count').value = item.total;
+            document.getElementById('k-b-type').value = item.bType; document.getElementById('k-b-time').value = item.bTime; document.getElementById('k-b-staff').value = item.bStaff;
+            document.getElementById('k-l-type').value = item.lType; document.getElementById('k-l-time').value = item.lTime; document.getElementById('k-l-staff').value = item.lStaff;
+            document.getElementById('k-d-type').value = item.dType; document.getElementById('k-d-time').value = item.dTime; document.getElementById('k-d-staff').value = item.dStaff;
+            document.getElementById('kitchenModal').style.display = 'flex';
+        }
+
+        function shareToWhatsApp(section) {
+            if(!db[section] || db[section].length === 0) return;
+            let msg = `📋 قائمة من تطبيق الموكب:\n`;
+            db[section].forEach((item, i) => { msg += `${i + 1}- ${item.v1} (${item.v2})\n`; });
+            window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+    </script>
+</body>
+</html>
