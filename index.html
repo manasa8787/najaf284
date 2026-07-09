@@ -310,6 +310,7 @@
         .action-btn { flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
         .btn-edit { background: #ffa502; color: #fff; }
         .btn-delete { background: #ff4757; color: #fff; }
+        .btn-consume { background: #eccc68; color: #11151c; }
 
         /* ==================== نظام غرف الدردشة والملاحظات السرية ==================== */
         .chat-box { height: 320px; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; border: 1px solid #222d3f; }
@@ -717,6 +718,30 @@
         </div>
     </div>
 
+    <div id="consumeModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title" style="color: var(--color-kitchen)">🔻 سحب واستهلاك مادة من المخزن</div>
+            <input type="hidden" id="c-item-id">
+            <input type="hidden" id="c-item-section">
+            <div class="form-group">
+                <label>اسم المادة المختارة:</label>
+                <input type="text" id="c-item-name" readonly style="background: #11151c; color: #a5b1c2;">
+            </div>
+            <div class="form-group">
+                <label>الكمية الحالية المتوفرة:</label>
+                <input type="text" id="c-current-qty" readonly style="background: #11151c; color: #a5b1c2;">
+            </div>
+            <div class="form-group">
+                <label>الكمية المُراد سحبها واستهلاكها (رقم فقط):</label>
+                <input type="number" id="c-consume-amount" placeholder="مثال: 5 أو 10">
+            </div>
+            <div class="modal-actions">
+                <button id="btn-confirm-consume" class="modal-btn btn-save" style="background: var(--color-kitchen);">تأكيد الخصم الفوري 📉</button>
+                <button id="btn-close-consume" class="modal-btn btn-cancel">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <div id="techModal" class="modal-overlay">
         <div class="modal-card">
             <div class="modal-title" style="color: var(--color-tech)">🛠️ تعيين عضو فني للموكب</div>
@@ -756,7 +781,7 @@
                 <label id="lbl-field1">الحقل الأول</label> <input type="text" id="input-field1">
             </div>
             <div class="form-group">
-                <label id="lbl-field2">الحقل الثاني</label> <input type="text" id="input-field2">
+                <label id="lbl-field2">الحقل الثاني (أدخل رقم الكمية أولاً ثم الملاحظة لضمان الخصم التلقائي)</label> <input type="text" id="input-field2" placeholder="مثال: 50 صندوق أو 100 كيلو">
             </div>
             <div class="form-group" id="member-specialty-group" style="display: none;">
                 <label style="color: #ff4757; font-weight: bold;">تحديد اختصاص وصلاحية العضو:</label>
@@ -826,20 +851,27 @@
             <input type="hidden" id="k-edit-id">
             <div class="form-group"><label>التاريخ واليوم الحالي:</label> <input type="text" id="k-date" placeholder="اليوم والتاريخ..."></div>
             <div class="form-group"><label>العدد الإجمالي المقترح للزائرين:</label> <input type="text" id="k-total-count" placeholder="مثال: 3000 زائر"></div>
+            
             <div class="modal-section-title">🍳 وجبة الفطور</div>
-            <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-b-type"></div>
+            <div class="form-group"><label>نوع الوجبة أو المواد المستهلكة:</label> <input type="text" id="k-b-type" placeholder="مثال: بيض، جبن"></div>
+            <div class="form-group"><label>الكمية المستهلكة التقريبية (أرقام فقط لخصمها من المخزن):</label> <input type="number" id="k-b-qty" placeholder="مثال: 10"></div>
             <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-b-time"></div>
             <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-b-staff"></div>
+            
             <div class="modal-section-title" style="color: #ee5253;">🍛 وجبة الغداء</div>
-            <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-l-type"></div>
+            <div class="form-group"><label>نوع الوجبة أو المواد المستهلكة:</label> <input type="text" id="k-l-type" placeholder="مثال: رز، لحم"></div>
+            <div class="form-group"><label>الكمية المستهلكة التقريبية:</label> <input type="number" id="k-l-qty" placeholder="مثال: 25"></div>
             <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-l-time"></div>
             <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-l-staff"></div>
+            
             <div class="modal-section-title" style="color: #5f27cd;">🥙 وجبة العشاء</div>
-            <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-d-type"></div>
+            <div class="form-group"><label>نوع الوجبة أو المواد المستهلكة:</label> <input type="text" id="k-d-type" placeholder="مثال: فاصولياء"></div>
+            <div class="form-group"><label>الكمية المستهلكة التقريبية:</label> <input type="number" id="k-d-qty" placeholder="مثال: 15"></div>
             <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-d-time"></div>
             <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-d-staff"></div>
+            
             <div class="modal-actions">
-                <button id="btn-save-kitchen" class="modal-btn btn-save">حفظ الوجبات ✔️</button>
+                <button id="btn-save-kitchen" class="modal-btn btn-save">حفظ الوجبات والخصم التلقائي ✔️</button>
                 <button id="btn-close-kitchen" class="modal-btn btn-cancel">إلغاء</button>
             </div>
         </div>
@@ -1020,6 +1052,9 @@
 
             document.getElementById('logo-uploader').addEventListener('change', handleLogoUpload);
 
+            document.getElementById('btn-close-consume').addEventListener('click', () => { document.getElementById('consumeModal').style.display = 'none'; });
+            document.getElementById('btn-confirm-consume').addEventListener('click', executeManualConsumption);
+
             document.querySelectorAll('.modal-overlay').forEach(overlay => {
                 overlay.addEventListener('click', (e) => {
                     if(e.target === overlay) overlay.style.display = 'none';
@@ -1027,7 +1062,6 @@
             });
         }
 
-        // معالجة وحفظ اللوغو محلياً وسحابياً كـ Base64
         function handleLogoUpload(e) {
             const file = e.target.files[0];
             if (!file) return;
@@ -1475,7 +1509,6 @@
             ['store', 'fridge', 'meals', 'purchases', 'needs', 'members'].forEach(sec => renderStandardList(sec));
         }
 
-        // --- دوال إدارة الفنيين والأمور الفنية الواردة في الطلب ---
         function showTechModal() {
             document.getElementById('t-edit-id').value = '';
             document.getElementById('t-name').value = '';
@@ -1554,9 +1587,9 @@
                 const box = document.createElement('div'); box.className = 'data-box';
                 box.innerHTML = `
                     <h4>خطة وجبات يوم ${item.date || ''}</h4><p style="color:#ff9f43;">العدد الكلي للزوار: ${item.total || ''}</p>
-                    <div class="meal-sub-box"><h5>🥚 الفطور (${item.bTime || ''})</h5><p>أكل: ${item.bType || ''} | خدام: ${item.bStaff || ''}</p></div>
-                    <div class="meal-sub-box lunch"><h5>🍛 الغداء (${item.lTime || ''})</h5><p>أكل: ${item.lType || ''} | خدام: ${item.lStaff || ''}</p></div>
-                    <div class="meal-sub-box dinner"><h5>🥙 العشاء (${item.dTime || ''})</h5><p>أكل: ${item.dType || ''} | خدام: ${item.dStaff || ''}</p></div>
+                    <div class="meal-sub-box"><h5>🥚 الفطور (${item.bTime || ''})</h5><p>أكل: ${item.bType || ''} | الكمية: ${item.bQty || '0'} | خدام: ${item.bStaff || ''}</p></div>
+                    <div class="meal-sub-box lunch"><h5>🍛 الغداء (${item.lTime || ''})</h5><p>أكل: ${item.lType || ''} | الكمية: ${item.lQty || '0'} | خدام: ${item.lStaff || ''}</p></div>
+                    <div class="meal-sub-box dinner"><h5>🥙 العشاء (${item.dTime || ''})</h5><p>أكل: ${item.dType || ''} | الكمية: ${item.dQty || '0'} | خدام: ${item.dStaff || ''}</p></div>
                     <div class="crud-actions">
                         <button class="action-btn btn-edit btn-edit-k" data-id="${item.id}">✏️ تعديل</button>
                         <button class="action-btn btn-delete btn-del-k" data-id="${item.id}">🗑️ حذف</button>
@@ -1567,6 +1600,70 @@
 
             container.querySelectorAll('.btn-edit-k').forEach(b => b.addEventListener('click', (e) => editKitchenItem(e.target.getAttribute('data-id'))));
             container.querySelectorAll('.btn-del-k').forEach(b => b.addEventListener('click', (e) => deleteItem('kitchen', e.target.getAttribute('data-id'))));
+        }
+
+        // دالة مخصصة لإنقاص وخصم الكميات تلقائياً من مخزن الوجبات
+        function autoDeductStock(materialName, qtyToDeduct) {
+            if(!materialName || !qtyToDeduct || isNaN(qtyToDeduct)) return;
+            let amount = parseFloat(qtyToDeduct);
+            
+            // 1. فحص وتعديل المخزن الجاف أولاً
+            let storeItem = db.store.find(s => cleanArabicText(s.v1).includes(cleanArabicText(materialName)));
+            if(storeItem) {
+                let currentNum = parseFloat(storeItem.v2.match(/\d+/g));
+                if(!isNaN(currentNum)) {
+                    let newNum = Math.max(0, currentNum - amount);
+                    let unit = storeItem.v2.replace(/[0-9]/g, '').trim();
+                    storeItem.v2 = `${newNum} ${unit} (تم الخصم تلقائياً بواسطة المطبخ)`;
+                }
+                return;
+            }
+
+            // 2. فحص وتعديل قسم البراد
+            let fridgeItem = db.fridge.find(f => cleanArabicText(f.v1).includes(cleanArabicText(materialName)));
+            if(fridgeItem) {
+                let currentNum = parseFloat(fridgeItem.v2.match(/\d+/g));
+                if(!isNaN(currentNum)) {
+                    let newNum = Math.max(0, currentNum - amount);
+                    let unit = fridgeItem.v2.replace(/[0-9]/g, '').trim();
+                    fridgeItem.v2 = `${newNum} ${unit} (تم الخصم تلقائياً من البراد)`;
+                }
+            }
+        }
+
+        function showConsumeModal(section, id) {
+            const item = db[section].find(x => x.id === id);
+            if(!item) return;
+            document.getElementById('c-item-id').value = id;
+            document.getElementById('c-item-section').value = section;
+            document.getElementById('c-item-name').value = item.v1;
+            document.getElementById('c-current-qty').value = item.v2;
+            document.getElementById('c-consume-amount').value = '';
+            document.getElementById('consumeModal').style.display = 'flex';
+        }
+
+        function executeManualConsumption() {
+            const id = document.getElementById('c-item-id').value;
+            const section = document.getElementById('c-item-section').value;
+            const amountStr = document.getElementById('c-consume-amount').value.trim();
+            
+            if(!amountStr || isNaN(amountStr)) { alert('يرجى إدخال كمية صحيحة كمجموع أرقام!'); return; }
+            let amount = parseFloat(amountStr);
+            
+            const item = db[section].find(x => x.id === id);
+            if(item) {
+                let currentNum = parseFloat(item.v2.match(/\d+/g));
+                if(isNaN(currentNum)) currentNum = 0;
+                
+                let newNum = Math.max(0, currentNum - amount);
+                let unit = item.v2.replace(/[0-9]/g, '').trim();
+                item.v2 = `${newNum} ${unit} (سحب يدوي بتاريخ اليوم)`;
+                
+                saveDB();
+                renderStandardList(section);
+                document.getElementById('consumeModal').style.display = 'none';
+                alert('تم خصم وتعديل الكمية بنجاح!');
+            }
         }
 
         function renderBakeryList() {
@@ -1703,6 +1800,15 @@
                             <button class="action-btn btn-delete btn-del-std" data-section="${section}" data-id="${item.id}">🗑️</button>
                         </div>
                     `;
+                } else if(section === 'store' || section === 'fridge') {
+                    box.innerHTML = `
+                        <h4>${item.v1}</h4><p>${item.v2}</p>
+                        <div class="crud-actions">
+                            <button class="action-btn btn-consume btn-consume-trigger" data-section="${section}" data-id="${item.id}">🔻 سحب / استهلاك</button>
+                            <button class="action-btn btn-edit btn-edit-std" data-section="${section}" data-id="${item.id}">✏️</button>
+                            <button class="action-btn btn-delete btn-del-std" data-section="${section}" data-id="${item.id}">🗑️</button>
+                        </div>
+                    `;
                 } else {
                     box.innerHTML = `
                         <h4>${item.v1}</h4><p>${item.v2}</p>
@@ -1719,6 +1825,10 @@
             container.querySelectorAll('.btn-att-out').forEach(b => b.addEventListener('click', (e) => setAttendance(e.target.getAttribute('data-id'), 'out')));
             container.querySelectorAll('.btn-edit-std').forEach(b => b.addEventListener('click', (e) => editStandardItem(e.target.getAttribute('data-section'), e.target.getAttribute('data-id'))));
             container.querySelectorAll('.btn-del-std').forEach(b => b.addEventListener('click', (e) => deleteItem(e.target.getAttribute('data-section'), e.target.getAttribute('data-id'))));
+            
+            container.querySelectorAll('.btn-consume-trigger').forEach(b => b.addEventListener('click', (e) => {
+                showConsumeModal(e.target.getAttribute('data-section'), e.target.getAttribute('data-id'));
+            }));
         }
 
         function showAddModal(section, label1, label2) {
@@ -1781,21 +1891,34 @@
 
         function showKitchenModal() {
             document.getElementById('k-edit-id').value = ''; document.getElementById('k-date').value = ''; document.getElementById('k-total-count').value = '';
-            document.getElementById('k-b-type').value = ''; document.getElementById('k-b-time').value = ''; document.getElementById('k-b-staff').value = '';
-            document.getElementById('k-l-type').value = ''; document.getElementById('k-l-time').value = ''; document.getElementById('k-l-staff').value = '';
-            document.getElementById('k-d-type').value = ''; document.getElementById('k-d-time').value = ''; document.getElementById('k-d-staff').value = '';
+            document.getElementById('k-b-type').value = ''; document.getElementById('k-b-time').value = ''; document.getElementById('k-b-staff').value = ''; document.getElementById('k-b-qty').value = '';
+            document.getElementById('k-l-type').value = ''; document.getElementById('k-l-time').value = ''; document.getElementById('k-l-staff').value = ''; document.getElementById('k-l-qty').value = '';
+            document.getElementById('k-d-type').value = ''; document.getElementById('k-d-time').value = ''; document.getElementById('k-d-staff').value = ''; document.getElementById('k-d-qty').value = '';
             document.getElementById('kitchenModal').style.display = 'flex';
         }
         function closeKitchenModal() { document.getElementById('kitchenModal').style.display = 'none'; }
         
         function saveKitchenData() {
             const id = document.getElementById('k-edit-id').value;
+            const bType = document.getElementById('k-b-type').value.trim();
+            const bQty = document.getElementById('k-b-qty').value.trim();
+            const lType = document.getElementById('k-l-type').value.trim();
+            const lQty = document.getElementById('k-l-qty').value.trim();
+            const dType = document.getElementById('k-d-type').value.trim();
+            const dQty = document.getElementById('k-d-qty').value.trim();
+
             const dataObj = {
                 id: id || 'k_' + Date.now(), date: document.getElementById('k-date').value, total: document.getElementById('k-total-count').value,
-                bType: document.getElementById('k-b-type').value, bTime: document.getElementById('k-b-time').value, bStaff: document.getElementById('k-b-staff').value,
-                lType: document.getElementById('k-l-type').value, lTime: document.getElementById('k-l-time').value, lStaff: document.getElementById('k-l-staff').value,
-                dType: document.getElementById('k-d-type').value, dTime: document.getElementById('k-d-time').value, dStaff: document.getElementById('k-d-staff').value
+                bType, bTime: document.getElementById('k-b-time').value, bStaff: document.getElementById('k-b-staff').value, bQty,
+                lType, lTime: document.getElementById('k-l-time').value, lStaff: document.getElementById('k-l-staff').value, lQty,
+                dType, dTime: document.getElementById('k-d-time').value, dStaff: document.getElementById('k-d-staff').value, dQty
             };
+
+            // تشغيل محرك الخصم التلقائي للمواد المدخلة بالوجبات
+            if(bType && bQty) autoDeductStock(bType, bQty);
+            if(lType && lQty) autoDeductStock(lType, lQty);
+            if(dType && dQty) autoDeductStock(dType, dQty);
+
             if(id) { const idx = db.kitchen.findIndex(x => x.id === id); if(idx !== -1) db.kitchen[idx] = dataObj; } else { db.kitchen.unshift(dataObj); }
             saveDB(); renderKitchenList(); closeKitchenModal(); if(currentUserRole === 'general') renderGeneralKitchenView();
         }
@@ -1803,9 +1926,9 @@
         function editKitchenItem(id) {
             const item = db.kitchen.find(x => x.id === id); if(!item) return;
             document.getElementById('k-edit-id').value = item.id; document.getElementById('k-date').value = item.date; document.getElementById('k-total-count').value = item.total;
-            document.getElementById('k-b-type').value = item.bType; document.getElementById('k-b-time').value = item.bTime; document.getElementById('k-b-staff').value = item.bStaff;
-            document.getElementById('k-l-type').value = item.lType; document.getElementById('k-l-time').value = item.lTime; document.getElementById('k-l-staff').value = item.lStaff;
-            document.getElementById('k-d-type').value = item.dType; document.getElementById('k-d-time').value = item.dTime; document.getElementById('k-d-staff').value = item.dStaff;
+            document.getElementById('k-b-type').value = item.bType || ''; document.getElementById('k-b-time').value = item.bTime || ''; document.getElementById('k-b-staff').value = item.bStaff || ''; document.getElementById('k-b-qty').value = item.bQty || '';
+            document.getElementById('k-l-type').value = item.lType || ''; document.getElementById('k-l-time').value = item.lTime || ''; document.getElementById('k-l-staff').value = item.lStaff || ''; document.getElementById('k-l-qty').value = item.lQty || '';
+            document.getElementById('k-d-type').value = item.dType || ''; document.getElementById('k-d-time').value = item.dTime || ''; document.getElementById('k-d-staff').value = item.dStaff || ''; document.getElementById('k-d-qty').value = item.dQty || '';
             document.getElementById('kitchenModal').style.display = 'flex';
         }
 
