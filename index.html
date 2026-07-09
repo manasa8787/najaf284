@@ -7,64 +7,65 @@
     
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#000000">
+    <meta name="theme-color" content="#0c1017">
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     
     <style>
         :root {
-            --bg-app: #000000;
-            --bg-card: #1c1c1e; /* iOS Elevated Dark Background */
-            --bg-input: #2c2c2e; /* iOS Input/Secondary Fill */
+            --bg-app: #0c1017;
+            --bg-card: #151c28;
+            --bg-input: #1c2635;
             --text-light: #ffffff;
-            --text-secondary: #8e8e93; /* iOS Gray */
+            --text-dark: #11151c;
             
-            --color-kitchen: #ff9f0a; /* iOS Orange */
-            --color-store: #30d158; /* iOS Green */
-            --color-fridge: #64d2ff; /* iOS Cyan */
-            --color-bakery: #ffd60a; /* iOS Yellow */
-            --color-meals: #ff453a; /* iOS Red */
-            --color-purchases: #bf5af2; /* iOS Purple */
-            --color-needs: #32d74b; 
-            --color-admin: #5e5ce6; /* iOS Indigo */
-            --color-members: #ff375f; /* iOS Pink */
-            --color-chat: #bf5af2;
+            --color-kitchen: #ff9f43;
+            --color-store: #10ac84;
+            --color-fridge: #0abde3;
+            --color-bakery: #ffb142;
+            --color-meals: #ee5253;
+            --color-purchases: #eccc68;
+            --color-needs: #2ed573;
+            --color-admin: #5f27cd;
+            --color-members: #ff4757;
+            --color-chat: #9b59b6;
+            --color-tech: #00d2d3;
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
             -webkit-tap-highlight-color: transparent;
         }
 
         body {
             background-color: var(--bg-app);
             color: var(--text-light);
-            padding: 24px 16px;
+            padding: 20px 16px;
             overflow-x: hidden;
         }
 
         /* ==================== شريط التبليغات (السلايدر) ==================== */
         .announcement-bar {
-            background: var(--bg-card);
-            border-radius: 14px;
-            padding: 12px;
+            background: #222d3f;
+            border: 1px solid #ff4757;
+            border-radius: 12px;
+            padding: 10px;
             margin-bottom: 20px;
             display: flex;
             align-items: center;
-            gap: 12px;
+            gap: 10px;
             overflow: hidden;
-            border: 1px solid rgba(255, 69, 58, 0.3);
         }
         .announcement-title {
-            background: var(--color-meals);
+            background: #ff4757;
             color: #fff;
-            padding: 5px 12px;
-            border-radius: 8px;
+            padding: 4px 10px;
+            border-radius: 6px;
             font-size: 12px;
-            font-weight: 700;
+            font-weight: 900;
             white-space: nowrap;
             z-index: 2;
         }
@@ -80,7 +81,7 @@
             padding-right: 100%;
             animation: marquee 25s linear infinite;
             font-size: 14px;
-            font-weight: 600;
+            font-weight: 700;
             color: #fff;
         }
         @keyframes marquee {
@@ -88,60 +89,59 @@
             100% { transform: translate3d(100%, 0, 0); }
         }
         .admin-announce-btn {
-            background: var(--bg-input);
-            border: 1px solid rgba(255,255,255,0.1);
-            color: var(--color-kitchen);
+            background: #ff4757;
+            border: none;
+            color: #fff;
             padding: 6px 12px;
             border-radius: 8px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             white-space: nowrap;
             z-index: 2;
         }
 
-        /* ==================== التنبيهات المسبقة الذكية ==================== */
+        /* ==================== التنبيهات المسبقة الذكية والمؤشرات تلقائياً ==================== */
         .alert-box {
-            background: var(--bg-card);
-            border-right: 4px solid var(--color-meals);
-            border-radius: 14px;
-            padding: 16px;
+            background: rgba(238, 82, 83, 0.15);
+            border: 1px solid var(--color-meals);
+            border-radius: 12px;
+            padding: 15px;
             margin-bottom: 20px;
             display: none;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
         }
-        .alert-box h3 { font-size: 15px; color: var(--color-meals); font-weight: 700; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+        .alert-box h3 { font-size: 15px; color: #ff6b6b; font-weight: 900; margin-bottom: 5px; display: flex; align-items: center; gap: 6px; }
         .alert-box p { font-size: 13px; color: #dcdde1; line-height: 1.6; }
 
         /* ==================== لوحة الإحصائيات الذكية للإدارة ==================== */
         .stats-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 12px;
+            gap: 10px;
             margin-bottom: 20px;
         }
         .stat-card {
             background: var(--bg-card);
-            border-radius: 14px;
-            padding: 14px 8px;
+            border: 1px solid #222d3f;
+            border-radius: 12px;
+            padding: 12px 8px;
             text-align: center;
-            border: 1px solid rgba(255,255,255,0.02);
         }
-        .stat-card .num { font-size: 16px; font-weight: 700; color: var(--color-kitchen); margin-bottom: 4px; word-break: break-all; }
-        .stat-card .lbl { font-size: 11px; color: var(--text-secondary); }
+        .stat-card .num { font-size: 16px; font-weight: 900; color: #ff9f43; margin-bottom: 4px; word-break: break-all; }
+        .stat-card .lbl { font-size: 11px; color: #a5b1c2; }
 
         /* شريط البحث السريع */
         .search-box {
             background: var(--bg-input);
-            border: none;
+            border: 1px solid #222d3f;
             padding: 12px 14px;
             border-radius: 10px;
             color: #fff;
-            font-size: 15px;
+            font-size: 14px;
             outline: none;
             width: 100%;
             text-align: right;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
         }
 
         /* ==================== لوحة تسجيل الدخول ==================== */
@@ -150,167 +150,201 @@
             margin: 40px auto;
             background: var(--bg-card);
             border-radius: 24px;
-            padding: 35px 24px;
+            padding: 30px 20px;
+            border: 1px solid #222d3f;
             text-align: center;
-            box-shadow: 0 12px 40px rgba(0,0,0,0.5);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.3);
         }
-        .login-logo { font-size: 55px; margin-bottom: 12px; }
-        .login-container h2 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
-        .login-container p { font-size: 14px; color: var(--text-secondary); margin-bottom: 25px; }
-
-        .tab-container { display: flex; background: var(--bg-app); padding: 4px; border-radius: 10px; margin-bottom: 24px; }
-        .tab-btn { flex: 1; background: transparent; border: none; color: var(--text-secondary); padding: 10px; font-size: 14px; font-weight: 600; cursor: pointer; border-radius: 8px; transition: 0.2s; }
-        .tab-btn.active { background: var(--bg-card); color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.4); }
-
-        .login-form { display: none; flex-direction: column; gap: 16px; text-align: right; }
-        .login-form.active { display: flex; }
-
-        .form-group { display: flex; flex-direction: column; gap: 8px; text-align: right; margin-bottom: 14px; position: relative; }
-        .form-group label { font-size: 14px; font-weight: 500; color: var(--text-secondary); padding-right: 4px; }
-        .form-group input, .form-group select, .form-group textarea { background: var(--bg-input); border: none; padding: 14px; border-radius: 12px; color: #fff; font-size: 15px; outline: none; width: 100%; text-align: right; }
-        
-        .voice-btn { position: absolute; left: 12px; bottom: 12px; background: transparent; border: none; font-size: 18px; cursor: pointer; color: var(--text-secondary); z-index: 5; padding: 5px; }
-        .voice-btn.recording { color: var(--color-meals); animation: pulse 1s infinite; }
-        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
-
-        .submit-btn { background: #007aff; color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; margin-top: 10px; }
-
-        /* ==================== واجهة التطبيق الرئيسية ==================== */
-        #app-content { display: none; }
-        .app-header { text-align: center; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--bg-card); position: relative; }
-        .app-header h1 { font-size: 24px; font-weight: 700; line-height: 1.4; padding-left: 45px; }
-        .app-header p { font-size: 13px; color: var(--text-secondary); margin-top: 4px; }
-        .logout-link { position: absolute; top: 6px; left: 0; color: var(--color-meals); font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; padding: 5px; z-index: 10; }
-
-        /* نظام الكارتات المستطيلة بنمط iOS */
-        .dashboard-grid { display: flex; flex-direction: column; gap: 12px; margin-bottom: 25px; }
-        
-        .menu-rect { 
-            border: none; 
-            border-radius: 14px; 
-            padding: 16px 20px; 
-            display: flex; 
-            flex-direction: row; 
-            align-items: center; 
-            justify-content: flex-start; 
-            gap: 16px; 
-            cursor: pointer; 
-            background: var(--bg-card);
-            color: var(--text-light); 
-            text-align: right; 
-            transition: background-color 0.2s, transform 0.1s ease; 
-            width: 100%;
-            position: relative;
-        }
-        .menu-rect:active { transform: scale(0.98); background-color: var(--bg-input); }
-        .menu-rect .icon { 
-            font-size: 24px; 
-            width: 42px;
-            height: 42px;
+        .logo-wrapper {
+            width: 90px;
+            height: 90px;
+            margin: 0 auto 15px auto;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px dashed #222d3f;
+            border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
-            border-radius: 10px;
-            background: rgba(255,255,255,0.05);
+            overflow: hidden;
+            position: relative;
         }
-        .menu-rect .title { font-size: 16px; font-weight: 600; flex: 1; }
-        
-        /* علامة السهم على جهة اليسار مثل الـ iOS Settings */
-        .menu-rect::after {
-            content: "\f104";
-            font-family: "Font Awesome 6 Free";
-            font-weight: 900;
+        .logo-wrapper img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .logo-wrapper span {
+            font-size: 45px;
+        }
+        .upload-btn-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+            margin-bottom: 15px;
+        }
+        .btn-upload {
+            border: 1px dashed var(--color-tech);
+            color: var(--color-tech);
+            background-color: transparent;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 11px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .upload-btn-wrapper input[type=file] {
+            font-size: 100px;
             position: absolute;
-            left: 20px;
-            color: var(--text-secondary);
-            font-size: 16px;
+            left: 0;
+            top: 0;
+            opacity: 0;
+            cursor: pointer;
+        }
+        .login-container h2 { font-size: 22px; font-weight: 900; margin-bottom: 5px; }
+        .login-container p { font-size: 13px; color: #8592a6; margin-bottom: 25px; }
+
+        .tab-container { display: flex; background: var(--bg-app); padding: 5px; border-radius: 12px; margin-bottom: 20px; }
+        .tab-btn { flex: 1; background: transparent; border: none; color: #8592a6; padding: 10px; font-size: 14px; font-weight: 700; cursor: pointer; border-radius: 8px; transition: 0.2s; }
+        .tab-btn.active { background: #222d3f; color: #fff; }
+
+        .login-form { display: none; flex-direction: column; gap: 14px; text-align: right; }
+        .login-form.active { display: flex; }
+
+        .form-group { display: flex; flex-direction: column; gap: 6px; text-align: right; margin-bottom: 12px; position: relative; }
+        .form-group label { font-size: 14px; font-weight: 600; color: #a5b1c2; }
+        .form-group input, .form-group select, .form-group textarea { background: var(--bg-input); border: 1px solid #222d3f; padding: 12px; border-radius: 10px; color: #fff; font-size: 14px; outline: none; width: 100%; text-align: right; }
+        
+        .voice-btn { position: absolute; left: 10px; bottom: 10px; background: transparent; border: none; font-size: 18px; cursor: pointer; color: #a5b1c2; z-index: 5; padding: 5px; }
+        .voice-btn.recording { color: #ff4757; animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }
+
+        .submit-btn { background: linear-gradient(135deg, #5f27cd, #7341e4); color: #fff; border: none; padding: 14px; border-radius: 12px; font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 10px; }
+
+        /* ==================== واجهة التطبيق الرئيسية وبناء الكارتات المربعة ==================== */
+        #app-content { display: none; }
+        .app-header { text-align: center; margin-bottom: 25px; padding-bottom: 15px; border-bottom: 1px solid #1e2736; position: relative; }
+        .app-header h1 { font-size: 22px; font-weight: 900; line-height: 1.4; padding-left: 45px; }
+        .app-header p { font-size: 13px; color: #8592a6; margin-top: 4px; }
+        .logout-link { position: absolute; top: 5px; left: 0; color: #ff4757; font-size: 13px; font-weight: 700; cursor: pointer; text-decoration: none; padding: 5px; z-index: 10; }
+
+        /* تعديل شبكة العمل لتكون بنظام المربعات المتناسقة العصرية المتساوية */
+        .dashboard-grid { 
+            display: grid; 
+            grid-template-columns: repeat(2, 1fr); 
+            gap: 12px; 
+            margin-bottom: 20px; 
         }
 
-        /* تلوين خلفيات الأيقونات الصغير أو خطوط المؤشر لإعطاء مظهر هادئ */
-        #btn-sec-kitchen .icon { color: var(--color-kitchen); background: rgba(255, 159, 10, 0.15); }
-        #btn-sec-store .icon { color: var(--color-store); background: rgba(48, 209, 88, 0.15); }
-        #btn-sec-fridge .icon { color: var(--color-fridge); background: rgba(100, 210, 255, 0.15); }
-        #btn-sec-bakery .icon { color: var(--color-bakery); background: rgba(255, 214, 10, 0.15); }
-        #btn-sec-meals .icon { color: var(--color-meals); background: rgba(255, 69, 58, 0.15); }
-        #btn-sec-purchases .icon { color: var(--color-purchases); background: rgba(191, 90, 242, 0.15); }
-        #btn-sec-needs .icon { color: var(--color-needs); background: rgba(50, 215, 75, 0.15); }
-        #btn-sec-chat .icon { color: var(--color-chat); background: rgba(191, 90, 242, 0.15); }
-        #btn-sec-admin .icon { color: var(--color-admin); background: rgba(94, 92, 230, 0.15); }
-        #btn-sec-members .icon { color: var(--color-members); background: rgba(255, 55, 95, 0.15); }
+        /* كارت مربع ملون ومتناسق */
+        .menu-rect { 
+            border: 1px solid rgba(255, 255, 255, 0.05); 
+            border-radius: 16px; 
+            aspect-ratio: 1 / 1; 
+            display: flex; 
+            flex-direction: column; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px; 
+            cursor: pointer; 
+            background: var(--bg-card);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15); 
+            color: var(--text-light); 
+            text-align: center; 
+            transition: transform 0.1s ease, background 0.2s; 
+        }
+        .menu-rect:active { transform: scale(0.96); }
+        .menu-rect .icon { font-size: 34px; display: block; margin-bottom: 4px; }
+        .menu-rect .title { font-size: 14px; font-weight: 800; color: #fff; }
+
+        /* كود ألوان الحدود والخلفيات للكارتات الملونة المربعة */
+        .rect-kitchen { border-bottom: 4px solid var(--color-kitchen); }
+        .rect-store { border-bottom: 4px solid var(--color-store); }
+        .rect-fridge { border-bottom: 4px solid var(--color-fridge); }
+        .rect-bakery { border-bottom: 4px solid var(--color-bakery); }
+        .rect-meals { border-bottom: 4px solid var(--color-meals); }
+        .rect-purchases { border-bottom: 4px solid var(--color-purchases); }
+        .rect-needs { border-bottom: 4px solid var(--color-needs); }
+        .rect-chat { border-bottom: 4px solid var(--color-chat); }
+        .rect-admin { border-bottom: 4px solid var(--color-admin); }
+        .rect-members { border-bottom: 4px solid var(--color-members); }
+        .rect-tech { border-bottom: 4px solid var(--color-tech); }
+
+        .full-width { grid-column: span 2; aspect-ratio: auto; padding: 20px 10px; }
 
         /* ==================== واجهة الخدام العامين المبسطة ==================== */
-        #general-member-view { display: none; background: var(--bg-card); border-radius: 16px; padding: 20px; margin-top: 10px; }
-        .hijri-date-box { background: var(--bg-input); border-radius: 14px; padding: 16px; text-align: center; margin-bottom: 20px; }
-        .hijri-date-box h2 { font-size: 18px; color: var(--color-kitchen); font-weight: 700; }
-        .hijri-date-box p { font-size: 13px; color: var(--text-secondary); margin-top: 5px; }
+        #general-member-view { display: none; background: var(--bg-card); border-radius: 20px; padding: 20px; border: 1px solid #222d3f; margin-top: 10px; }
+        .hijri-date-box { background: linear-gradient(135deg, #222d3f, #1c2635); border: 1px dashed #ff9f43; border-radius: 14px; padding: 15px; text-align: center; margin-bottom: 20px; }
+        .hijri-date-box h2 { font-size: 18px; color: #ff9f43; font-weight: 900; }
+        .hijri-date-box p { font-size: 13px; color: #a5b1c2; margin-top: 5px; }
 
         /* الصفحات الفرعية */
-        .sub-page { display: none; background: var(--bg-card); border-radius: 16px; padding: 20px; }
-        .back-btn { background: var(--bg-input); color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; margin-bottom: 18px; display: inline-flex; align-items: center; gap: 5px; }
-        .page-title { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
+        .sub-page { display: none; background: var(--bg-card); border-radius: 20px; padding: 20px; border: 1px solid #222d3f; }
+        .back-btn { background: #222d3f; color: #fff; border: none; padding: 8px 16px; border-radius: 10px; font-size: 13px; font-weight: 700; cursor: pointer; margin-bottom: 15px; display: inline-flex; align-items: center; gap: 5px; }
+        .page-title { font-size: 20px; font-weight: 800; margin-bottom: 15px; }
 
-        .add-main-btn { width: 100%; background: #007aff; color: #fff; border: none; padding: 14px; border-radius: 12px; font-weight: 600; cursor: pointer; margin-bottom: 12px; font-size: 15px; }
-        .excel-btn { width: 100%; background: #34c759; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; margin-bottom: 10px; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 6px; }
-        .whatsapp-share-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 600; cursor: pointer; margin-bottom: 16px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; }
+        .add-main-btn { width: 100%; background: #2ed573; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 10px; }
+        .excel-btn { width: 100%; background: #1f7244; color: #fff; border: none; padding: 10px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 10px; font-size: 13px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .whatsapp-share-btn { width: 100%; background: #25D366; color: #fff; border: none; padding: 12px; border-radius: 12px; font-weight: 700; cursor: pointer; margin-bottom: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 14px; }
 
-        /* القوائم والكروت المستطيلة للبيانات */
+        /* القوائم والكروت */
         .items-list { display: flex; flex-direction: column; gap: 12px; }
-        .data-box { background: var(--bg-input); border-radius: 14px; padding: 16px; text-align: right; box-shadow: 0 2px 6px rgba(0,0,0,0.15); border-right: 4px solid var(--bg-card); }
-        .data-box h4 { font-size: 16px; font-weight: 700; margin-bottom: 6px; word-break: break-word; }
-        .data-box p { font-size: 14px; color: var(--text-secondary); word-break: break-word; }
-        .field-row { margin-bottom: 4px; font-size: 14px; word-break: break-word; }
-        .field-lbl { color: var(--color-kitchen); font-weight: 600; }
+        .data-box { background: var(--bg-input); border-radius: 12px; padding: 15px; border: 1px solid rgba(255, 255, 255, 0.03); text-align: right; }
+        .data-box h4 { font-size: 16px; margin-bottom: 6px; word-break: break-word; }
+        .data-box p { font-size: 13px; color: #a5b1c2; word-break: break-word; }
+        .field-row { margin-bottom: 4px; font-size: 13px; word-break: break-word; }
+        .field-lbl { color: #ff9f43; font-weight: bold; }
 
-        .meal-sub-box { background: rgba(0, 0, 0, 0.2); border-radius: 10px; padding: 12px; margin-top: 10px; border-right: 3px solid var(--color-kitchen); }
-        .meal-sub-box.lunch { border-right-color: var(--color-meals); }
-        .meal-sub-box.dinner { border-right-color: var(--color-purchases); }
+        .meal-sub-box { background: rgba(0, 0, 0, 0.25); border-radius: 10px; padding: 10px; margin-top: 8px; border-right: 3px solid #ff9f43; }
+        .meal-sub-box.lunch { border-right-color: #ee5253; }
+        .meal-sub-box.dinner { border-right-color: #5f27cd; }
 
-        .attendance-log { background: rgba(0, 0, 0, 0.2); padding: 10px 14px; border-radius: 10px; margin-bottom: 12px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; }
-        .log-in { color: var(--color-store); font-weight: 600; }
-        .log-out { color: var(--color-meals); font-weight: 600; }
-        .attendance-actions { display: flex; gap: 10px; margin-bottom: 12px; }
-        .btn-attendance { flex: 1; padding: 10px; border: none; border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; color: #fff; }
-        .btn-checkin { background: var(--color-store); }
-        .btn-checkout { background: var(--color-meals); }
+        .attendance-log { background: rgba(0, 0, 0, 0.2); padding: 8px 12px; border-radius: 8px; margin-bottom: 10px; font-size: 12px; display: flex; flex-direction: column; gap: 4px; }
+        .log-in { color: #2ed573; font-weight: bold; }
+        .log-out { color: #ff4757; font-weight: bold; }
+        .attendance-actions { display: flex; gap: 8px; margin-bottom: 10px; }
+        .btn-attendance { flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; color: #fff; }
+        .btn-checkin { background: #10ac84; }
+        .btn-checkout { background: #ee5253; }
 
-        .crud-actions { display: flex; gap: 10px; border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 12px; margin-top: 12px; }
-        .action-btn { flex: 1; padding: 10px; border: none; border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer; text-align: center; }
-        .btn-edit { background: var(--bg-card); color: var(--color-kitchen); border: 1px solid rgba(255,255,255,0.05); }
-        .btn-delete { background: rgba(255, 69, 58, 0.1); color: var(--color-meals); }
+        .crud-actions { display: flex; gap: 8px; border-top: 1px dashed rgba(255, 255, 255, 0.08); padding-top: 10px; margin-top: 10px; }
+        .action-btn { flex: 1; padding: 8px; border: none; border-radius: 8px; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center; }
+        .btn-edit { background: #ffa502; color: #fff; }
+        .btn-delete { background: #ff4757; color: #fff; }
 
-        /* ==================== نظام غرف الدردشة ==================== */
-        .chat-box { height: 340px; overflow-y: auto; background: rgba(0,0,0,0.3); border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 12px; margin-bottom: 14px; border: 1px solid rgba(255,255,255,0.02); }
-        .chat-msg { max-width: 80%; padding: 10px 14px; border-radius: 16px; font-size: 14px; line-height: 1.5; word-break: break-word; }
-        .msg-other { background: var(--bg-input); align-self: flex-start; border-bottom-left-radius: 4px; }
-        .msg-me { background: #007aff; color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-        .msg-user { font-weight: 700; font-size: 12px; margin-bottom: 4px; display: block; color: var(--color-kitchen); }
-        .chat-form { display: flex; gap: 10px; position: relative; }
+        /* ==================== نظام غرف الدردشة والملاحظات السرية ==================== */
+        .chat-box { height: 320px; overflow-y: auto; background: rgba(0,0,0,0.2); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; border: 1px solid #222d3f; }
+        .chat-msg { max-width: 85%; padding: 10px; border-radius: 12px; font-size: 13px; line-height: 1.5; word-break: break-word; }
+        .msg-other { background: #222d3f; align-self: flex-start; border-bottom-left-radius: 2px; }
+        .msg-me { background: var(--color-chat); color: #fff; align-self: flex-end; border-bottom-right-radius: 2px; }
+        .msg-user { font-weight: 800; font-size: 11px; margin-bottom: 3px; display: block; color: #ff9f43; }
+        .chat-form { display: flex; gap: 8px; position: relative; }
         
-        .secret-admin-box { background: rgba(255, 55, 95, 0.05); border: 1px dashed var(--color-members); border-radius: 14px; padding: 16px; margin-top: 24px; }
+        .secret-admin-box { background: rgba(244, 63, 94, 0.1); border: 1px dashed #f43f5e; border-radius: 12px; padding: 15px; margin-top: 20px; }
 
-        /* النوافذ المنبثقة الـ Modals بتصميم iOS */
-        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); justify-content: center; align-items: center; z-index: 9999; padding: 16px; }
-        .modal-card { background: var(--bg-card); width: 100%; max-width: 420px; max-height: 85vh; overflow-y: auto; border-radius: 14px; padding: 24px; box-shadow: 0 24px 50px rgba(0,0,0,0.6); }
-        .modal-title { font-size: 19px; font-weight: 700; margin-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 12px; text-align: center; }
-        .modal-section-title { font-size: 14px; font-weight: 700; color: var(--color-kitchen); margin-top: 18px; margin-bottom: 8px; }
-        .modal-actions { display: flex; gap: 12px; margin-top: 24px; }
-        .modal-btn { flex: 1; padding: 14px; border: none; border-radius: 12px; font-weight: 600; cursor: pointer; font-size: 15px; }
-        .btn-save { background: #007aff; color: #fff; }
-        .btn-cancel { background: var(--bg-input); color: #fff; }
-        .empty-msg { text-align: center; color: var(--text-secondary); font-size: 14px; padding: 24px 0; }
+        /* النوافذ المنبثقة */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(5px); justify-content: center; align-items: center; z-index: 9999; padding: 16px; overflow-y: auto; }
+        .modal-card { background: #151c28; width: 100%; max-width: 420px; max-height: 90vh; overflow-y: auto; border-radius: 20px; border: 2px solid #222d3f; padding: 20px; box-shadow: 0 20px 40px rgba(0,0,0,5); -webkit-overflow-scrolling: touch; }
+        .modal-title { font-size: 18px; font-weight: 800; margin-bottom: 15px; border-bottom: 1px solid #222d3f; padding-bottom: 10px; text-align: center; }
+        .modal-section-title { font-size: 13px; font-weight: 800; color: #ff9f43; margin-top: 15px; margin-bottom: 5px; }
+        .modal-actions { display: flex; gap: 10px; margin-top: 20px; }
+        .modal-btn { flex: 1; padding: 12px; border: none; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn-save { background: #2ed573; color: #fff; }
+        .btn-cancel { background: #222d3f; color: #fff; }
+        .empty-msg { text-align: center; color: #8592a6; font-size: 14px; padding: 20px 0; }
 
-        /* ==================== تصميم قسم التقارير الزجاجي المتناسق ==================== */
+        /* ==================== تصميم قسم التقارير الزجاجي المتناسق (Glassmorphism) ==================== */
         .reports-section {
             margin-top: 25px;
             margin-bottom: 25px;
             background: var(--bg-card);
-            border-radius: 16px;
+            border: 1px solid #222d3f;
+            border-radius: 20px;
             padding: 20px;
         }
         .reports-section h2 {
             font-size: 18px;
-            font-weight: 700;
-            margin-bottom: 16px;
+            font-weight: 800;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 8px;
@@ -325,50 +359,64 @@
         }
         .dynamic-glass {
             background: var(--bg-input);
-            border: 1px solid rgba(255, 255, 255, 0.01);
-            border-radius: 12px;
-            padding: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 14px;
+            padding: 15px;
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            gap: 12px;
-            transition: transform 0.2s ease;
+            gap: 10px;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
         }
         .dynamic-glass:hover {
-            transform: translateY(-2px);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
         }
         .report-header {
             display: flex;
             align-items: center;
             gap: 10px;
         }
-        .report-header i { font-size: 20px; }
-        .report-header h5 { font-size: 14px; font-weight: 600; }
-        .report-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
-        
+        .report-header i {
+            font-size: 22px;
+        }
+        .report-header h5 {
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .report-desc {
+            font-size: 12px;
+            color: #a5b1c2;
+            line-height: 1.4;
+        }
         .badge {
             display: inline-block;
             padding: 6px 12px;
             border-radius: 8px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             text-align: center;
             width: fit-content;
         }
-        .badge-success { background: rgba(48, 209, 88, 0.15); color: var(--color-store); }
-        .badge-info { background: rgba(100, 210, 255, 0.15); color: var(--color-fridge); }
-        .badge-warning { background: rgba(255, 159, 10, 0.15); color: var(--color-kitchen); }
-        .badge-danger { background: rgba(255, 69, 58, 0.15); color: var(--color-meals); }
+        .badge-success { background: rgba(16, 172, 132, 0.2); color: #1dd1a1; border: 1px solid #10ac84; }
+        .badge-info { background: rgba(10, 190, 227, 0.2); color: #0abde3; border: 1px solid #0abde3; }
+        .badge-warning { background: rgba(255, 159, 67, 0.2); color: #ff9f43; border: 1px solid #ff9f43; }
+        .badge-danger { background: rgba(238, 82, 83, 0.2); color: #ff6b6b; border: 1px solid #ee5253; }
         
-        .report-actions { margin-top: 16px; text-align: left; }
+        .report-actions {
+            text-align: left;
+            margin-top: 15px;
+        }
         .btn-sync-reports {
-            background: var(--bg-input);
+            background: #222d3f;
             color: #fff;
-            border: none;
-            padding: 10px 16px;
+            border: 1px solid #1e2736;
+            padding: 8px 16px;
             border-radius: 10px;
             font-size: 12px;
-            font-weight: 600;
+            font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -398,7 +446,15 @@
     </div>
 
     <div id="login-screen" class="login-container">
-        <div class="login-logo">🏴</div>
+        <div class="logo-wrapper" id="app-logo-container">
+            <span id="fallback-logo">🏴</span>
+        </div>
+        
+        <div class="upload-btn-wrapper">
+            <button class="btn-upload"><i class="fas fa-image"></i> تحميل شعار الموكب من الجهاز</button>
+            <input type="file" id="logo-uploader" accept="image/*">
+        </div>
+
         <h2>مَوْكِبُ عُشَّاقِ الحُسَيْنِ</h2>
         <p>نظام التوزيع الذكي والمؤشرات المتكاملة</p>
 
@@ -437,54 +493,59 @@
 
         <div id="main-dashboard">
             <div class="dashboard-grid" id="grid-container">
-                <button id="btn-sec-kitchen" class="menu-rect">
+                <button id="btn-sec-kitchen" class="menu-rect rect-kitchen">
                     <span class="icon">🍳</span>
-                    <span class="title">المطبخ والطهي اليومي</span>
+                    <span class="title">المطبخ</span>
                 </button>
 
-                <button id="btn-sec-store" class="menu-rect">
+                <button id="btn-sec-store" class="menu-rect rect-store">
                     <span class="icon">📦</span>
-                    <span class="title">المخزن الجاف والمواد الغذائية</span>
+                    <span class="title">المخزن الجاف</span>
                 </button>
 
-                <button id="btn-sec-fridge" class="menu-rect">
+                <button id="btn-sec-fridge" class="menu-rect rect-fridge">
                     <span class="icon">❄️</span>
-                    <span class="title">البراد والمجمدات</span>
+                    <span class="title">البراد</span>
                 </button>
 
-                <button id="btn-sec-bakery" class="menu-rect">
+                <button id="btn-sec-bakery" class="menu-rect rect-bakery">
                     <span class="icon">🥖</span>
-                    <span class="title">المخبز والإنتاج اليومي والصمون</span>
+                    <span class="title">المخبز والإنتاج</span>
                 </button>
 
-                <button id="btn-sec-meals" class="menu-rect">
+                <button id="btn-sec-meals" class="menu-rect rect-meals">
                     <span class="icon">📅</span>
-                    <span class="title">خطة الزيارة للوجبات والمواعيد</span>
+                    <span class="title">خطة الوجبات</span>
                 </button>
 
-                <button id="btn-sec-purchases" class="menu-rect">
+                <button id="btn-sec-purchases" class="menu-rect rect-purchases">
                     <span class="icon">🛍️</span>
-                    <span class="title">المشتريات الحالية والمالية</span>
+                    <span class="title">المشتريات</span>
                 </button>
 
-                <button id="btn-sec-needs" class="menu-rect">
+                <button id="btn-sec-needs" class="menu-rect rect-needs">
                     <span class="icon">📝</span>
-                    <span class="title">الاحتياجات والنواقص المستعجلة</span>
+                    <span class="title">الاحتياجات والنواقص</span>
                 </button>
 
-                <button id="btn-sec-chat" class="menu-rect">
+                <button id="btn-sec-chat" class="menu-rect rect-chat">
                     <span class="icon">💬</span>
-                    <span class="title">دردشة الخدام الفورية غرف التفاعل</span>
+                    <span class="title">دردشة الخدام</span>
                 </button>
 
-                <button id="btn-sec-admin" class="menu-rect">
-                    <span class="icon">👥</span>
-                    <span class="title">أفراد الإدارة (كل الحقول الكاملة)</span>
+                <button id="btn-sec-tech" class="menu-rect rect-tech">
+                    <span class="icon">🛠️</span>
+                    <span class="title">الأمور الفنية</span>
                 </button>
 
-                <button id="btn-sec-members" class="menu-rect">
-                    <span class="icon">➕</span>
-                    <span class="title">إدارة الأعضاء والاختصاصات والغياب</span>
+                <button id="btn-sec-admin" class="menu-rect rect-admin">
+                    <span class="icon">👔</span>
+                    <span class="title">أفراد الإدارة</span>
+                </button>
+
+                <button id="btn-sec-members" class="menu-rect rect-members full-width">
+                    <span class="icon">➕👥</span>
+                    <span class="title">إدارة الأعضاء والاختصاصات</span>
                 </button>
             </div>
 
@@ -492,7 +553,7 @@
                 <h2 style="color: var(--color-fridge)"><i class="fas fa-chart-bar"></i> قسم التقارير الإحصائية للموكب</h2>
                 <div class="reports-grid">
                     <div class="dynamic-glass">
-                        <div class="report-header" style="color: #30d158">
+                        <div class="report-header" style="color: #1dd1a1">
                             <i class="fas fa-utensils"></i>
                             <h5>الوجبات المجهزة</h5>
                         </div>
@@ -501,7 +562,7 @@
                     </div>
 
                     <div class="dynamic-glass">
-                        <div class="report-header" style="color: #64d2ff">
+                        <div class="report-header" style="color: #0abde3">
                             <i class="fas fa-users"></i>
                             <h5>الخدام الحاضرين</h5>
                         </div>
@@ -510,7 +571,7 @@
                     </div>
 
                     <div class="dynamic-glass">
-                        <div class="report-header" style="color: #ff9f0a">
+                        <div class="report-header" style="color: #ff9f43">
                             <i class="fas fa-boxes"></i>
                             <h5>تقرير المخزن الرئيسي</h5>
                         </div>
@@ -519,7 +580,7 @@
                     </div>
 
                     <div class="dynamic-glass">
-                        <div class="report-header" style="color: #ff453a">
+                        <div class="report-header" style="color: #ff6b6b">
                             <i class="fas fa-snowflake"></i>
                             <h5>تقرير البراد والمجمدات</h5>
                         </div>
@@ -543,19 +604,19 @@
             
             <button id="btn-general-chat-open" class="add-main-btn" style="background: var(--color-chat); margin-bottom: 15px;">💬 الدخول لدردشة الخدام</button>
             
-            <div style="margin-bottom: 12px; font-size: 16px; font-weight: bold; color: var(--color-kitchen); border-right: 3px solid var(--color-kitchen); padding-right: 8px;">📋 خطة الزيارة للوجبات وجداول العمل الحالية:</div>
+            <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: #ff9f43; border-right: 3px solid #ff9f43; padding-right: 8px;">📋 خطة الزيارة للوجبات وجداول العمل الحالية:</div>
             <div id="general-kitchen-list" class="items-list" style="margin-bottom: 20px;"></div>
 
-            <div style="margin-bottom: 12px; font-size: 16px; font-weight: bold; color: var(--color-bakery); border-right: 3px solid var(--color-bakery); padding-right: 8px;">🥯 خطة إنتاج المخبز اليومية والاحتياجات:</div>
+            <div style="margin-bottom: 12px; font-size: 16px; font-weight: 800; color: var(--color-bakery); border-right: 3px solid var(--color-bakery); padding-right: 8px;">🥯 خطة إنتاج المخبز اليومية والاحتياجات:</div>
             <div id="general-bakery-list" class="items-list"></div>
             
-            <div class="data-box" style="margin-top:20px; border: 1px dashed rgba(255,69,58,0.4);">
-                <h4 style="color: var(--color-meals); margin-bottom: 8px;">🔒 إرسال ملاحظة خاصة إلى المدير فقط</h4>
+            <div class="data-box" style="margin-top:20px; border: 1px dashed var(--color-meals);">
+                <h4 style="color: #ee5253; margin-bottom: 8px;">🔒 إرسال ملاحظة خاصة إلى المدير فقط</h4>
                 <div class="form-group">
                     <textarea id="general-secret-note" rows="2" placeholder="اضغط المايك أو اكتب هنا..."></textarea>
                     <button id="btn-voice-secret" class="voice-btn">🎙️</button>
                 </div>
-                <button id="btn-send-secret" class="add-main-btn" style="background: var(--color-meals); padding:8px;">إرسال التقرير السري 🛡️</button>
+                <button id="btn-send-secret" class="add-main-btn" style="background: #ee5253; padding:8px;">إرسال التقرير السري 🛡️</button>
             </div>
         </div>
 
@@ -584,9 +645,9 @@
 
         <div id="page-bakery" class="sub-page">
             <button class="back-btn btn-go-back">🔙 عودة</button>
-            <div class="page-title" style="color: var(--color-bakery)">🥯 قسم المخبز والإنتاج اليومي</div>
+            <div class="page-title" style="color: var(--color-bakery)">🥯 قسم Mالمخبز والإنتاج اليومي</div>
             <input type="search" id="search-bakery" class="search-box" placeholder="🔍 بحث سريع بالتواريخ أو المسؤولين...">
-            <button id="btn-add-bakery" class="add-main-btn" style="background: var(--color-bakery); color: var(--bg-app);">➕ إضافة خطة إنتاج يوم جديد للمخبز</button>
+            <button id="btn-add-bakery" class="add-main-btn" style="background: var(--color-bakery); color: var(--text-dark);">➕ إضافة خطة إنتاج يوم جديد للمخبز</button>
             <div id="list-bakery" class="items-list"></div>
         </div>
 
@@ -603,7 +664,7 @@
             <input type="search" id="search-purchases" class="search-box" placeholder="🔍 بحث سريع في الفواتير...">
             <button id="btn-excel-purchases" class="excel-btn">📊 تنزيل تقرير المشتريات المالي كملف Excel</button>
             <button id="btn-whatsapp-purchases" class="whatsapp-share-btn">💬 إرسال فواتير المشتريات للواتساب</button>
-            <button id="btn-add-purchases" class="add-main-btn" style="background: var(--color-purchases); color: var(--bg-app);">➕ تسجيل فاتورة جديدة</button>
+            <button id="btn-add-purchases" class="add-main-btn" style="background: var(--color-purchases); color: var(--text-dark);">➕ تسجيل فاتورة جديدة</button>
             <div id="list-purchases" class="items-list"></div>
         </div>
 
@@ -627,6 +688,13 @@
             </div>
         </div>
 
+        <div id="page-tech" class="sub-page">
+            <button class="back-btn btn-go-back">🔙 عودة</button>
+            <div class="page-title" style="color: var(--color-tech)">🛠️ قسم الأمور الفنية والصيانة العامة</div>
+            <button id="btn-add-tech-member" class="add-main-btn" style="background: var(--color-tech); color: #000;">➕ تعيين عضو أو فني مخصص للاختصاصات</button>
+            <div id="list-tech" class="items-list"></div>
+        </div>
+
         <div id="page-admin" class="sub-page">
             <button class="back-btn btn-go-back">🔙 عودة</button>
             <div class="page-title" style="color: var(--color-admin)">👔 أفراد الإدارة (كافة البيانات والحقول)</div>
@@ -634,7 +702,7 @@
             <div id="list-admin" class="items-list"></div>
 
             <div id="secret-notes-section" class="secret-admin-box" style="display:none;">
-                <h3 style="color:var(--color-members); font-size:16px; margin-bottom:10px;">🔒 صندوق تقارير وملاحظات الخدام السرية الواردة:</h3>
+                <h3 style="color:#f43f5e; font-size:16px; margin-bottom:10px;">🔒 صندوق تقارير وملاحظات الخدام السرية الواردة:</h3>
                 <div id="secret-notes-list" class="items-list"></div>
             </div>
         </div>
@@ -643,9 +711,40 @@
             <button class="back-btn btn-go-back">🔙 عودة</button>
             <div class="page-title" style="color: var(--color-members)">👥 إدارة الأعضاء والاختصاصات</div>
             <input type="search" id="search-members" class="search-box" placeholder="🔍 بحث عن اسم خادم...">
-            <button id="btn-excel-members" class="excel-btn" style="background: #007aff;">📊 تنزيل قائمة حضور وغياب الخدام Excel</button>
+            <button id="btn-excel-members" class="excel-btn" style="background: #2b579a;">📊 تنزيل قائمة حضور وغياب الخدام Excel</button>
             <button id="btn-add-members" class="add-main-btn" style="background: var(--color-members);">➕ إضافة عضو خادم جديد للموكب</button>
             <div id="list-members" class="items-list"></div>
+        </div>
+    </div>
+
+    <div id="techModal" class="modal-overlay">
+        <div class="modal-card">
+            <div class="modal-title" style="color: var(--color-tech)">🛠️ تعيين عضو فني للموكب</div>
+            <input type="hidden" id="t-edit-id">
+            <div class="form-group">
+                <label>اختر القسم الفني المختص:</label>
+                <select id="t-section">
+                    <option value="الكهرباء">⚡ قسم الكهرباء والطاقة</option>
+                    <option value="التبريد">❄️ قسم التبريد والمكيفات</option>
+                    <option value="الماء">🚰 قسم المائية والسباكة</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>اسم الفني المسؤول (الثلاثي):</label>
+                <input type="text" id="t-name" placeholder="مثال: علي جاسم كريم">
+            </div>
+            <div class="form-group">
+                <label>رقم الهاتف الفوري:</label>
+                <input type="text" id="t-phone" placeholder="أدخل رقم الهاتف للتواصل">
+            </div>
+            <div class="form-group">
+                <label>المهام والعمل الحالي بالقسم:</label>
+                <textarea id="t-task" rows="2" placeholder="مثال: صيانة مولدة الموكب والمراوح"></textarea>
+            </div>
+            <div class="modal-actions">
+                <button id="btn-save-tech" class="modal-btn btn-save">حفظ العضو الفني ✔️</button>
+                <button id="btn-close-tech" class="modal-btn btn-cancel">إلغاء</button>
+            </div>
         </div>
     </div>
 
@@ -660,12 +759,13 @@
                 <label id="lbl-field2">الحقل الثاني</label> <input type="text" id="input-field2">
             </div>
             <div class="form-group" id="member-specialty-group" style="display: none;">
-                <label style="color: var(--color-members); font-weight: bold;">تحديد اختصاص وصلاحية العضو:</label>
+                <label style="color: #ff4757; font-weight: bold;">تحديد اختصاص وصلاحية العضو:</label>
                 <select id="input-member-role">
                     <option value="general">🌍 خادم عام (يظهر له الجدول واليوم الهجري فقط)</option>
                     <option value="kitchen">🍳 خادم للمطبخ والوجبات والبراد</option>
                     <option value="store">📦 خادم للمشتريات والمخزن والاحتياجات</option>
                     <option value="bakery">🥖 خادم مسؤول عن المخبز والإنتاج</option>
+                    <option value="tech">🛠️ فني (مسؤول صيانة الكهرباء والماء والتبريد)</option>
                     <option value="admin">👔 مدير عام (له صلاحية التحكم بكل النظام)</option>
                 </select>
             </div>
@@ -730,11 +830,11 @@
             <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-b-type"></div>
             <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-b-time"></div>
             <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-b-staff"></div>
-            <div class="modal-section-title" style="color: var(--color-meals);">🍛 وجبة الغداء</div>
+            <div class="modal-section-title" style="color: #ee5253;">🍛 وجبة الغداء</div>
             <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-l-type"></div>
             <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-l-time"></div>
             <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-l-staff"></div>
-            <div class="modal-section-title" style="color: var(--color-purchases);">🥙 وجبة العشاء</div>
+            <div class="modal-section-title" style="color: #5f27cd;">🥙 وجبة العشاء</div>
             <div class="form-group"><label>نوع الوجبة:</label> <input type="text" id="k-d-type"></div>
             <div class="form-group"><label>وقت التوزيع:</label> <input type="text" id="k-d-time"></div>
             <div class="form-group"><label>أسماء الخدام المسؤولين:</label> <input type="text" id="k-d-staff"></div>
@@ -760,7 +860,6 @@
     </div>
 
     <script type="module">
-        // استيراد حزم الـ Realtime Database الحديثة بدلاً من Firestore المتعارضة
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
         import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
@@ -792,24 +891,23 @@
         };
 
         let db = {
-            kitchen: [], store: [], fridge: [], bakery: [], meals: [], purchases: [], needs: [], admin: [], members: [], chat: [], secretNotes: [],
-            announcement: "يرجى تسجيل الحضور والالتزام بالمهام الموكلة إليكم في الموكب..."
+            kitchen: [], store: [], fridge: [], bakery: [], meals: [], purchases: [], needs: [], admin: [], members: [], chat: [], secretNotes: [], tech: [],
+            announcement: "يرجى تسجيل الحضور والالتزام بالمهام الموكلة إليكم في الموكب...",
+            savedLogo: ""
         };
 
         async function saveDB() { 
             calculateStats();
-            loadSavedReports();
+            loadSavedReports(); 
             try {
-                // المزامنة والحفظ الفوري المباشر سحابياً بداخل Realtime Database
-                await set(ref(rtdb, "mowkeb_central_db"), db);
+                await set(ref(rtdb, "mowkeb_data/central_db"), db);
             } catch (error) {
                 console.error("خطأ أثناء مزامنة البيانات سحابياً: ", error);
             }
         }
 
         function listenToCloudDatabase() {
-            // الاستماع الحي والتحديث الفوري عند أي تعديل بقاعدة البيانات
-            onValue(ref(rtdb, "mowkeb_central_db"), (snapshot) => {
+            onValue(ref(rtdb, "mowkeb_data/central_db"), (snapshot) => {
                 if (snapshot.exists()) {
                     db = snapshot.val();
                     
@@ -824,12 +922,16 @@
                     if(!db.members) db.members = [];
                     if(!db.chat) db.chat = [];
                     if(!db.secretNotes) db.secretNotes = [];
+                    if(!db.tech) db.tech = [];
                     if(!db.announcement) db.announcement = "لا توجد تبليغات حالية.";
+                    if(!db.savedLogo) db.savedLogo = "";
 
                     renderAllLists();
                     loadAnnouncement();
                     calculateStats();
                     loadSavedReports(); 
+                    renderLogo();
+
                     if(currentUserRole === 'general') {
                         renderGeneralKitchenView();
                         renderGeneralBakeryView();
@@ -872,6 +974,7 @@
             document.getElementById('btn-sec-purchases').addEventListener('click', () => openPage('page-purchases'));
             document.getElementById('btn-sec-needs').addEventListener('click', () => openPage('page-needs'));
             document.getElementById('btn-sec-chat').addEventListener('click', () => openPage('page-chat'));
+            document.getElementById('btn-sec-tech').addEventListener('click', () => openPage('page-tech'));
             document.getElementById('btn-sec-admin').addEventListener('click', () => openPage('page-admin'));
             document.getElementById('btn-sec-members').addEventListener('click', () => openPage('page-members'));
 
@@ -897,6 +1000,10 @@
             document.getElementById('btn-close-admin-member').addEventListener('click', closeAdminMemberModal);
             document.getElementById('btn-save-admin-member').addEventListener('click', saveAdminMemberData);
 
+            document.getElementById('btn-add-tech-member').addEventListener('click', showTechModal);
+            document.getElementById('btn-close-tech').addEventListener('click', closeTechModal);
+            document.getElementById('btn-save-tech').addEventListener('click', saveTechMemberData);
+
             document.getElementById('btn-excel-purchases').addEventListener('click', () => exportToExcel('purchases'));
             document.getElementById('btn-excel-members').addEventListener('click', () => exportToExcel('members'));
             document.getElementById('btn-whatsapp-purchases').addEventListener('click', () => shareToWhatsApp('purchases'));
@@ -911,6 +1018,8 @@
 
             document.getElementById('btn-trigger-sync-reports').addEventListener('click', loadSavedReports);
 
+            document.getElementById('logo-uploader').addEventListener('change', handleLogoUpload);
+
             document.querySelectorAll('.modal-overlay').forEach(overlay => {
                 overlay.addEventListener('click', (e) => {
                     if(e.target === overlay) overlay.style.display = 'none';
@@ -918,10 +1027,32 @@
             });
         }
 
+        // معالجة وحفظ اللوغو محلياً وسحابياً كـ Base64
+        function handleLogoUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(event) {
+                db.savedLogo = event.target.result;
+                saveDB();
+                renderLogo();
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function renderLogo() {
+            const container = document.getElementById('app-logo-container');
+            if(db.savedLogo) {
+                container.innerHTML = `<img src="${db.savedLogo}" alt="شعار الموكب">`;
+            } else {
+                container.innerHTML = `<span id="fallback-logo">🏴</span>`;
+            }
+        }
+
         function startVoiceRecognition(targetInputId, event) {
             const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
             if (!SpeechRecognition) {
-                alert("المتصفح لا يدعم ميزة الإدخال الصوتي حالياً.");
+                alert("المتصفح لا يدعم ميزة الإدخال الصوتي حالياً. يرجى استخدام الكيبورد.");
                 return;
             }
             const recognition = new SpeechRecognition();
@@ -1061,7 +1192,6 @@
             const email = document.getElementById('admin-email').value.trim();
             const pass = document.getElementById('admin-pass').value.trim();
             
-            // نظام تحقق آمن ومشفر جزئياً بالـ Base64 لمنع رؤية البيانات الحساسة داخل الكود الصريح
             if(btoa(email) === 'TmFqYWYyODRAZ21haWwuY29t' && btoa(pass) === 'TmFqYWYyODQ=') {
                 currentUserRole = 'admin';
                 currentLoggedInUserName = 'المدير الفني';
@@ -1146,33 +1276,31 @@
             else if (currentUserRole === 'kitchen') {
                 document.getElementById('user-role-badge').innerText = "الاختصاص: قسم المطبخ والوجبات والبراد";
                 document.getElementById('main-dashboard').style.display = 'block';
-                document.getElementById('btn-sec-store').style.display = 'none';
-                document.getElementById('btn-sec-purchases').style.display = 'none';
-                document.getElementById('btn-sec-needs').style.display = 'none';
-                document.getElementById('btn-sec-admin').style.display = 'none';
-                document.getElementById('btn-sec-members').style.display = 'none';
+                ['store', 'purchases', 'needs', 'admin', 'members', 'tech'].forEach(id => {
+                    if(document.getElementById(`btn-sec-${id}`)) document.getElementById(`btn-sec-${id}`).style.display = 'none';
+                });
             } 
             else if (currentUserRole === 'bakery') {
                 document.getElementById('user-role-badge').innerText = "الاختصاص: قسم المخبز والإنتاج اليومي";
                 document.getElementById('main-dashboard').style.display = 'block';
-                document.getElementById('btn-sec-kitchen').style.display = 'none';
-                document.getElementById('btn-sec-store').style.display = 'none';
-                document.getElementById('btn-sec-fridge').style.display = 'none';
-                document.getElementById('btn-sec-purchases').style.display = 'none';
-                document.getElementById('btn-sec-needs').style.display = 'none';
-                document.getElementById('btn-sec-admin').style.display = 'none';
-                document.getElementById('btn-sec-members').style.display = 'none';
+                ['kitchen', 'store', 'fridge', 'purchases', 'needs', 'admin', 'members', 'tech', 'meals'].forEach(id => {
+                    if(document.getElementById(`btn-sec-${id}`)) document.getElementById(`btn-sec-${id}`).style.display = 'none';
+                });
             }
             else if (currentUserRole === 'store') {
                 document.getElementById('user-role-badge').innerText = "الاختصاص: قسم المخزن والمشتريات والاحتياجات";
                 document.getElementById('main-dashboard').style.display = 'block';
-                document.getElementById('btn-sec-kitchen').style.display = 'none';
-                document.getElementById('btn-sec-fridge').style.display = 'none';
-                document.getElementById('btn-sec-meals').style.display = 'none';
-                document.getElementById('btn-sec-bakery').style.display = 'none';
-                document.getElementById('btn-sec-admin').style.display = 'none';
-                document.getElementById('btn-sec-members').style.display = 'none';
+                ['kitchen', 'fridge', 'meals', 'bakery', 'admin', 'members', 'tech'].forEach(id => {
+                    if(document.getElementById(`btn-sec-${id}`)) document.getElementById(`btn-sec-${id}`).style.display = 'none';
+                });
             } 
+            else if (currentUserRole === 'tech') {
+                document.getElementById('user-role-badge').innerText = "الاختصاص: صيانة الأمور الفنية للموكب";
+                document.getElementById('main-dashboard').style.display = 'block';
+                ['kitchen', 'store', 'fridge', 'meals', 'bakery', 'admin', 'members', 'purchases', 'needs'].forEach(id => {
+                    if(document.getElementById(`btn-sec-${id}`)) document.getElementById(`btn-sec-${id}`).style.display = 'none';
+                });
+            }
             else {
                 document.getElementById('user-role-badge').innerText = "الاختصاص: خادم عام للموكب";
                 document.getElementById('general-member-view').style.display = 'block';
@@ -1193,7 +1321,7 @@
                 box.className = 'data-box';
                 box.innerHTML = `
                     <h4>📆 خطة وجبات يوم: ${item.date}</h4>
-                    <p style="color: var(--color-kitchen); font-weight: bold; margin-bottom:10px;">العدد التقريبي للزائرين: ${item.total}</p>
+                    <p style="color: #ff9f43; font-weight: 700; margin-bottom:10px;">العدد التقريبي للزائرين: ${item.total}</p>
                     <div class="meal-sub-box"><h5>🥚 الفطور (⏰ ${item.bTime || 'غير محدد'})</h5><p>الأكل: ${item.bType || 'لا يوجد'} | المسؤول: ${item.bStaff || 'غير محدد'}</p></div>
                     <div class="meal-sub-box lunch"><h5>🍛 الغداء (⏰ ${item.lTime || 'غير محدد'})</h5><p>الأكل: ${item.lType || 'لا يوجد'} | المسؤول: ${item.lStaff || 'غير محدد'}</p></div>
                     <div class="meal-sub-box dinner"><h5>🥙 العشاء (⏰ ${item.dTime || 'غير محدد'})</h5><p>الأكل: ${item.dType || 'لا يوجد'} | المسؤول: ${item.dStaff || 'غير محدد'}</p></div>
@@ -1212,12 +1340,12 @@
             db.bakery.forEach(item => {
                 const box = document.createElement('div');
                 box.className = 'data-box';
-                box.style.borderRight = "4px solid var(--color-bakery)";
+                box.style.borderRight = "3px solid var(--color-bakery)";
                 box.innerHTML = `
                     <h4>📆 خطة يوم: ${item.date}</h4>
                     <div class="field-row"><span class="field-lbl">🥖 المسؤول عن الإنتاج:</span> ${item.staff}</div>
-                    <div class="field-row"><span class="field-lbl">📊 الاحتياج شكد:</span> <span style="color:var(--color-meals); font-weight:bold;">${item.needed}</span></div>
-                    <div class="field-row"><span class="field-lbl">🟢 الإنتاج الفعلي للخبز:</span> <span style="color:var(--color-store); font-weight:bold;">${item.actual}</span></div>
+                    <div class="field-row"><span class="field-lbl">📊 الاحتياج شكد:</span> <span style="color:#ff4757; font-weight:bold;">${item.needed}</span></div>
+                    <div class="field-row"><span class="field-lbl">🟢 الإنتاج الفعلي للخبز:</span> <span style="color:#2ed573; font-weight:bold;">${item.actual}</span></div>
                 `;
                 container.appendChild(box);
             });
@@ -1235,7 +1363,7 @@
             });
             saveDB();
             document.getElementById('general-secret-note').value = '';
-            alert('تم إرسال ملاحظتك السرية بنجاح إلى الإدارة العامة للموكب 🔒');
+            alert('تم إرسال ملاحظتك السرية بنجاح إلى الإدارة 🔒');
             renderSecretNotesList();
         }
 
@@ -1244,15 +1372,15 @@
             if(!container) return;
             container.innerHTML = '';
             if(!db.secretNotes || db.secretNotes.length === 0) {
-                container.innerHTML = '<div class="empty-msg">لا توجد رسائل أو تقارير سرية واردة من الخدام.</div>';
+                container.innerHTML = '<div class="empty-msg">لا توجد رسائل سرية واردة.</div>';
                 return;
             }
             db.secretNotes.forEach(item => {
                 const box = document.createElement('div');
                 box.className = 'data-box';
-                box.style.borderRight = "4px solid var(--color-members)";
+                box.style.borderRight = "3px solid #f43f5e";
                 box.innerHTML = `
-                    <h5 style="color:var(--color-members);">المرسل: ${item.sender} (⏰ ${item.time})</h5>
+                    <h5 style="color:#f43f5e;">المرسل: ${item.sender} (⏰ ${item.time})</h5>
                     <p style="margin-top:5px; color:#fff;">${item.text}</p>
                     <button class="action-btn btn-delete btn-del-secret" data-id="${item.id}" style="margin-top:8px; padding:3px;">🗑️ مسح التقرير</button>
                 `;
@@ -1287,7 +1415,7 @@
             const container = document.getElementById('chat-messages-container');
             container.innerHTML = '';
             if(!db.chat || db.chat.length === 0) {
-                container.innerHTML = '<div class="empty-msg">ابدأ المحادثة الآن وتبادلوا الآراء حول خدمة الموكب...</div>';
+                container.innerHTML = '<div class="empty-msg">ابدأ المحادثة الآن...</div>';
                 return;
             }
             db.chat.forEach(msg => {
@@ -1343,7 +1471,79 @@
             renderAdminMembersList();
             renderSecretNotesList();
             renderBakeryList();
+            renderTechMembersList();
             ['store', 'fridge', 'meals', 'purchases', 'needs', 'members'].forEach(sec => renderStandardList(sec));
+        }
+
+        // --- دوال إدارة الفنيين والأمور الفنية الواردة في الطلب ---
+        function showTechModal() {
+            document.getElementById('t-edit-id').value = '';
+            document.getElementById('t-name').value = '';
+            document.getElementById('t-phone').value = '';
+            document.getElementById('t-task').value = '';
+            document.getElementById('techModal').style.display = 'flex';
+        }
+        function closeTechModal() { document.getElementById('techModal').style.display = 'none'; }
+
+        function saveTechMemberData() {
+            const id = document.getElementById('t-edit-id').value;
+            const section = document.getElementById('t-section').value;
+            const name = document.getElementById('t-name').value.trim();
+            const phone = document.getElementById('t-phone').value.trim();
+            const task = document.getElementById('t-task').value.trim();
+
+            if(!name || !phone) { alert('يرجى إدخال اسم الفني ورقم الهاتف!'); return; }
+
+            const techObj = { id: id || 't_' + Date.now(), section, name, phone, task };
+            if(id) {
+                const idx = db.tech.findIndex(x => x.id === id);
+                if(idx !== -1) db.tech[idx] = techObj;
+            } else {
+                db.tech.unshift(techObj);
+            }
+            saveDB();
+            renderTechMembersList();
+            closeTechModal();
+        }
+
+        function renderTechMembersList() {
+            const container = document.getElementById('list-tech');
+            if(!container) return; container.innerHTML = '';
+            if(!db.tech || db.tech.length === 0) {
+                container.innerHTML = '<div class="empty-msg">لم يتم تعيين أو إضافة أعضاء فنيين بعد.</div>';
+                return;
+            }
+            db.tech.forEach(item => {
+                const box = document.createElement('div');
+                box.className = 'data-box';
+                box.style.borderRight = "4px solid var(--color-tech)";
+                box.innerHTML = `
+                    <h4>🔧 الفني: ${item.name} <span style="font-size:12px; color: var(--color-tech)">[قسم ${item.section}]</span></h4>
+                    <div class="field-row"><span class="field-lbl">📞 الهاتف الفوري:</span> ${item.phone}</div>
+                    <div class="field-row"><span class="field-lbl">📋 المهمة الحالية:</span> ${item.task || 'لا توجد'}</div>
+                    ${currentUserRole === 'admin' ? `
+                    <div class="crud-actions">
+                        <button class="action-btn btn-edit btn-edit-t" data-id="${item.id}">✏️ تعديل</button>
+                        <button class="action-btn btn-delete btn-del-t" data-id="${item.id}">🗑️ حذف</button>
+                    </div>` : ''}
+                `;
+                container.appendChild(box);
+            });
+
+            if(currentUserRole === 'admin') {
+                container.querySelectorAll('.btn-edit-t').forEach(b => b.addEventListener('click', (e) => editTechItem(e.target.getAttribute('data-id'))));
+                container.querySelectorAll('.btn-del-t').forEach(b => b.addEventListener('click', (e) => deleteItem('tech', e.target.getAttribute('data-id'))));
+            }
+        }
+
+        function editTechItem(id) {
+            const item = db.tech.find(x => x.id === id); if(!item) return;
+            document.getElementById('t-edit-id').value = item.id;
+            document.getElementById('t-section').value = item.section;
+            document.getElementById('t-name').value = item.name;
+            document.getElementById('t-phone').value = item.phone;
+            document.getElementById('t-task').value = item.task;
+            document.getElementById('techModal').style.display = 'flex';
         }
 
         function renderKitchenList() {
@@ -1352,9 +1552,8 @@
             if(!db.kitchen || db.kitchen.length === 0) { container.innerHTML = '<div class="empty-msg">السجل فارغ.</div>'; return; }
             db.kitchen.forEach(item => {
                 const box = document.createElement('div'); box.className = 'data-box';
-                box.style.borderRight = "4px solid var(--color-kitchen)";
                 box.innerHTML = `
-                    <h4>خطة وجبات يوم ${item.date || ''}</h4><p style="color:var(--color-kitchen); font-weight:bold;">العدد الكلي للزوار: ${item.total || ''}</p>
+                    <h4>خطة وجبات يوم ${item.date || ''}</h4><p style="color:#ff9f43;">العدد الكلي للزوار: ${item.total || ''}</p>
                     <div class="meal-sub-box"><h5>🥚 الفطور (${item.bTime || ''})</h5><p>أكل: ${item.bType || ''} | خدام: ${item.bStaff || ''}</p></div>
                     <div class="meal-sub-box lunch"><h5>🍛 الغداء (${item.lTime || ''})</h5><p>أكل: ${item.lType || ''} | خدام: ${item.lStaff || ''}</p></div>
                     <div class="meal-sub-box dinner"><h5>🥙 العشاء (${item.dTime || ''})</h5><p>أكل: ${item.dType || ''} | خدام: ${item.dStaff || ''}</p></div>
@@ -1376,11 +1575,10 @@
             if(!db.bakery || db.bakery.length === 0) { container.innerHTML = '<div class="empty-msg">لا توجد سجلات.</div>'; return; }
             db.bakery.forEach(item => {
                 const box = document.createElement('div'); box.className = 'data-box';
-                box.style.borderRight = "4px solid var(--color-bakery)";
                 box.innerHTML = `
                     <h4 style="color:var(--color-bakery);">📆 يوم: ${item.date}</h4>
-                    <div class="field-row"><span class="field-lbl">👨‍🍳 المسؤول:</span> ${item.staff}</div>
-                    <div class="field-row"><span class="field-lbl">📊 الاحتياج:</span> ${item.needed}</div>
+                    <div class="field-row"><span class="field-lbl">👨‍🍳 الخدم المسؤول:</span> ${item.staff}</div>
+                    <div class="field-row"><span class="field-lbl">📊 الاحتياج شكد:</span> ${item.needed}</div>
                     <div class="field-row"><span class="field-lbl">🟢 الإنتاج الفعلي:</span> ${item.actual}</div>
                     <div class="crud-actions">
                         <button class="action-btn btn-edit btn-edit-b" data-id="${item.id}">✏️ تعديل الخطة</button>
@@ -1409,15 +1607,10 @@
             const needed = document.getElementById('b-needed-qty').value.trim();
             const actual = document.getElementById('b-actual-qty').value.trim();
             
-            if(!date || !staff) { alert('الرجاء إدخال الحقول المطلوبة!'); return; }
+            if(!date || !staff) { alert('الرجاء ملء الحقول المطلوبة!'); return; }
             
             const dataObj = { id: id || 'b_' + Date.now(), date, staff, needed, actual };
-            if(id) {
-                const idx = db.bakery.findIndex(x => x.id === id);
-                if(idx !== -1) db.bakery[idx] = dataObj;
-            } else {
-                db.bakery.unshift(dataObj);
-            }
+            if(id) { const idx = db.bakery.findIndex(x => x.id === id); if(idx !== -1) db.bakery[idx] = dataObj; } else { db.bakery.unshift(dataObj); }
             saveDB(); renderBakeryList(); closeBakeryModal();
             if(currentUserRole === 'general') renderGeneralBakeryView();
         }
@@ -1436,27 +1629,21 @@
             if(!db.admin || db.admin.length === 0) { container.innerHTML = '<div class="empty-msg">لا يوجد أفراد إدارة.</div>'; return; }
             db.admin.forEach(item => {
                 const box = document.createElement('div'); box.className = 'data-box';
-                box.style.borderRight = "4px solid var(--color-admin)";
                 box.innerHTML = `
                     <h4 style="color:var(--color-admin);">👔 ${item.name}</h4>
                     <div class="field-row"><span class="field-lbl">المسؤولية الإدارية:</span> ${item.task}</div>
-                    <div class="field-row"><span class="field-lbl">الهاتف الصريح:</span> ${item.phone}</div>
-                    <div class="field-row"><span class="field-lbl">العنوان والسكن:</span> ${item.address}</div>
-                    <div class="field-row"><span class="field-lbl">تاريخ التكليف:</span> ${item.date}</div>
-                    <div class="field-row"><span class="field-lbl">ملاحظات الإدارة:</span> ${item.notes}</div>
-                    ${currentUserRole === 'admin' ? `
+                    <div class="field-row"><span class="field-lbl">الهاتف:</span> ${item.phone}</div>
+                    <div class="field-row"><span class="field-lbl">العنوان:</span> ${item.address}</div>
                     <div class="crud-actions">
                         <button class="action-btn btn-edit btn-edit-adm" data-id="${item.id}">✏️ تعديل</button>
                         <button class="action-btn btn-delete btn-del-adm" data-id="${item.id}">🗑️ حذف</button>
-                    </div>` : ''}
+                    </div>
                 `;
                 container.appendChild(box);
             });
 
-            if(currentUserRole === 'admin') {
-                container.querySelectorAll('.btn-edit-adm').forEach(b => b.addEventListener('click', (e) => editAdminMemberItem(e.target.getAttribute('data-id'))));
-                container.querySelectorAll('.btn-del-adm').forEach(b => b.addEventListener('click', (e) => deleteItem('admin', e.target.getAttribute('data-id'))));
-            }
+            container.querySelectorAll('.btn-edit-adm').forEach(b => b.addEventListener('click', (e) => editAdminMemberItem(e.target.getAttribute('data-id'))));
+            container.querySelectorAll('.btn-del-adm').forEach(b => b.addEventListener('click', (e) => deleteItem('admin', e.target.getAttribute('data-id'))));
         }
 
         function showAdminMemberModal() {
@@ -1472,7 +1659,7 @@
             const id = document.getElementById('adm-edit-id').value;
             const name = document.getElementById('adm-name').value.trim();
             const task = document.getElementById('adm-task').value.trim();
-            if(!name || !task) { alert('الاسم والمسؤولية مطلوبة!'); return; }
+            if(!name || !task) return;
 
             const dataObj = {
                 id: id || 'adm_' + Date.now(), name, task,
@@ -1480,12 +1667,7 @@
                 date: document.getElementById('adm-date').value.trim(), notes: document.getElementById('adm-notes').value.trim()
             };
 
-            if(id) {
-                const idx = db.admin.findIndex(x => x.id === id);
-                if(idx !== -1) db.admin[idx] = dataObj;
-            } else {
-                db.admin.unshift(dataObj);
-            }
+            if(id) { const idx = db.admin.findIndex(x => x.id === id); if(idx !== -1) db.admin[idx] = dataObj; } else { db.admin.unshift(dataObj); }
             saveDB(); renderAdminMembersList(); closeAdminMemberModal();
         }
 
@@ -1502,17 +1684,12 @@
             const container = document.getElementById(`list-${section}`);
             if(!container) return; container.innerHTML = '';
             if(!db[section] || db[section].length === 0) { container.innerHTML = '<div class="empty-msg">السجل فارغ.</div>'; return; }
-            
-            let colorVar = `var(--color-${section})`;
-            if(section === 'meals') colorVar = `var(--color-meals)`;
-
             db[section].forEach(item => {
                 const box = document.createElement('div'); box.className = 'data-box';
-                box.style.borderRight = `4px solid ${colorVar}`;
                 if(section === 'members') {
-                    let roleName = item.role === 'kitchen' ? "مطبخ ووجبات" : item.role === 'store' ? "مشتريات ومخزن" : item.role === 'bakery' ? "🥖 إنتاج المخبز" : item.role === 'admin' ? "👑 مدير عام" : "خادم عام";
+                    let roleName = item.role === 'kitchen' ? "مطبخ ووجبات" : item.role === 'store' ? "مشتريات ومخزن" : item.role === 'bakery' ? "🥖 المخبز" : item.role === 'tech' ? "🛠️ الأمور الفنية" : item.role === 'admin' ? "👑 مدير عام" : "خادم عام";
                     box.innerHTML = `
-                        <h4>${item.v1} <span style="font-size:11px; color:var(--color-members); font-weight:bold;">[${roleName}]</span></h4><p>الهاتف: ${item.v2}</p>
+                        <h4>${item.v1} <span style="font-size:11px; color:#ff4757; font-weight:bold;">[${roleName}]</span></h4><p>الهاتف: ${item.v2}</p>
                         <div class="attendance-log" style="margin-top:10px;">
                             <span class="log-in">🟢 الحضور: <span>${item.checkIn || 'لم يسجل'}</span></span>
                             <span class="log-out">🔴 الانصراف: <span>${item.checkOut || 'لم يسجل'}</span></span>
@@ -1592,7 +1769,7 @@
         function deleteItem(section, id) {
             if(confirm('هل أنت متأكد من الحذف؟')) {
                 db[section] = db[section].filter(x => x.id !== id); saveDB();
-                if(section === 'kitchen') renderKitchenList(); else if(section === 'admin') renderAdminMembersList(); else if(section === 'bakery') renderBakeryList(); else renderStandardList(section);
+                if(section === 'kitchen') renderKitchenList(); else if(section === 'admin') renderAdminMembersList(); else if(section === 'bakery') renderBakeryList(); else if(section === 'tech') renderTechMembersList(); else renderStandardList(section);
             }
         }
 
